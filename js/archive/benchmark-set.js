@@ -1,19 +1,19 @@
 /* The hand-written benchmark's set pages (an archived dataset): its cases, composition and checks,
    so a run on the benchmark opens the cases it read. */
 
-import { $, esc } from "../lib/dom.js?v=2275844be3";
-import { f2, human } from "../lib/format.js?v=2275844be3";
-import { LABELS, labelText, SETS } from "../lib/labels.js?v=2275844be3";
-import { term } from "../lib/tips.js?v=2275844be3";
-import { query, withQuery } from "../lib/view-state.js?v=2275844be3";
-import { labelOrder } from "../data/constants.js?v=2275844be3";
-import { ledgerEntry, p1Run, runHref } from "../data/runs.js?v=2275844be3";
-import { lazyJson, SITE } from "../data/site.js?v=2275844be3";
-import { badge, cell, fields, table } from "../components/blocks.js?v=2275844be3";
-import { browser, wireBrowser } from "../components/browser.js?v=2275844be3";
-import { legend, swatch } from "../components/legend.js?v=2275844be3";
-import { logLines, wireLogs } from "../components/logs.js?v=2275844be3";
-import { section } from "../components/page.js?v=2275844be3";
+import { $, esc } from "../lib/dom.js?v=da572d115d";
+import { f2, human } from "../lib/format.js?v=da572d115d";
+import { LABELS, labelText, SETS } from "../lib/labels.js?v=da572d115d";
+import { term } from "../lib/tips.js?v=da572d115d";
+import { query, withQuery } from "../lib/view-state.js?v=da572d115d";
+import { labelOrder } from "../data/constants.js?v=da572d115d";
+import { ledgerEntry, p1Run, runHref } from "../data/runs.js?v=da572d115d";
+import { lazyJson, SITE } from "../data/site.js?v=da572d115d";
+import { badge, cell, fields, table } from "../components/blocks.js?v=da572d115d";
+import { browser, wireBrowser } from "../components/browser.js?v=da572d115d";
+import { legend, swatch } from "../components/legend.js?v=da572d115d";
+import { logLines, wireLogs } from "../components/logs.js?v=da572d115d";
+import { section } from "../components/page.js?v=da572d115d";
 
 export const BENCH_TABS = [["cases", "Cases"], ["composition", "Composition"], ["checks", "Checks"]];
 

@@ -1,12 +1,13 @@
 /* Datasets (research/datasets.toml, shaped by site/datasets.py) and the simulated sets behind them. */
 
-import { withQuery } from "../lib/view-state.js?v=2275844be3";
-import { SITE } from "./site.js?v=2275844be3";
-import { SHAPES } from "./studies.js?v=2275844be3";
+import { withQuery } from "../lib/view-state.js?v=da572d115d";
+import { SITE } from "./site.js?v=da572d115d";
+import { SHAPES } from "./studies.js?v=da572d115d";
 
 export const datasets = () => SITE.datasets || [];
 export const datasetNamed = (name) => datasets().find((d) => d.name === name) || null;
-export const currentOf = (d) => d.versions.find((v) => v.version === d.current) || d.versions[0] || null;
+export const currentOf = (d) =>
+  d.versions.find((v) => v.version === d.current) || d.versions[0] || null;
 
 /* The build version a run's `data` names: the ledger writes "built:<version>". */
 export const versionOf = (data) => String(data || "").replace(/^built:/, "");
@@ -14,7 +15,11 @@ export const versionOf = (data) => String(data || "").replace(/^built:/, "");
 /* The dataset a recorded build version belongs to; a benchmark split folder holds one per split. */
 export function datasetOfVersion(version, split) {
   const v = versionOf(version);
-  return datasets().find((d) => d.versions.some((x) => x.version === v) && (!split || d.split === split)) || null;
+  return (
+    datasets().find(
+      (d) => d.versions.some((x) => x.version === v) && (!split || d.split === split),
+    ) || null
+  );
 }
 export const datasetOfSet = (key) => datasets().find((d) => d.sim_key === key) || null;
 
@@ -33,8 +38,11 @@ export const setHref = (b, tail = "", changes = {}) => {
 
 /* The current simulated sets: each dataset the catalog marks current that has a simulated set,
    as { d: the dataset, b: its set }. */
-export const currentSimSets = () => datasets().filter((d) => d.status === "current" && d.sim_key)
-  .map((d) => ({ d, b: (SITE.sim || []).find((b) => b.key === d.sim_key) })).filter((x) => x.b);
+export const currentSimSets = () =>
+  datasets()
+    .filter((d) => d.status === "current" && d.sim_key)
+    .map((d) => ({ d, b: (SITE.sim || []).find((b) => b.key === d.sim_key) }))
+    .filter((x) => x.b);
 
 /* A set's automated gates: "fail" if any failed, "pass" once every gate that ran passed, else
    "not run" (a pending gate, such as the human audit, doesn't count). */
@@ -50,13 +58,25 @@ export function simSummary() {
   const sets = currentSimSets();
   const claims = SITE.claims || [];
   const range = (xs) => (xs.length ? [Math.min(...xs), Math.max(...xs)] : null);
-  const lines = (tier) => range(sets.filter((x) => x.b.tier === tier).map((x) => x.b.difficulty?.medians?.lines).filter((v) => v != null));
-  const buckets = Object.keys(sets.find((x) => x.b.difficulty?.connections)?.b.difficulty.connections || {});
+  const lines = (tier) =>
+    range(
+      sets
+        .filter((x) => x.b.tier === tier)
+        .map((x) => x.b.difficulty?.medians?.lines)
+        .filter((v) => v != null),
+    );
+  const buckets = Object.keys(
+    sets.find((x) => x.b.difficulty?.connections)?.b.difficulty.connections || {},
+  );
   const used = buckets.filter((k) => sets.some((x) => (x.b.difficulty?.connections?.[k] || 0) > 0));
   return {
     claims: claims.length,
     shapes: Object.fromEntries(SHAPES.map((s) => [s, claims.filter((c) => c.shape === s).length])),
     sets: sets.length,
+    tiers: Object.fromEntries(
+      ["hard", "calibration"].map((t) => [t, sets.filter((x) => x.b.tier === t).length]),
+    ),
+    compares: claims.filter((c) => c.compares).length,
     cases: sets.reduce((n, x) => n + (currentOf(x.d)?.cases || 0), 0),
     passing: sets.filter((x) => gateStatus(x.b) === "pass").length,
     lines: { hard: lines("hard"), calibration: lines("calibration") },
@@ -65,4 +85,7 @@ export function simSummary() {
 }
 
 /* The simulated set a recorded run read, and that run's entry in it: [set, run], or null. */
-export const simRunOf = (name) => (SITE.sim || []).flatMap((b) => (b.runs || []).map((r) => [b, r])).find(([, r]) => r.run === name) || null;
+export const simRunOf = (name) =>
+  (SITE.sim || [])
+    .flatMap((b) => (b.runs || []).map((r) => [b, r]))
+    .find(([, r]) => r.run === name) || null;

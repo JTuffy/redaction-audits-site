@@ -10,18 +10,6 @@
 .checks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: var(--fs-ui); }
 .checks span.muted { margin-left: 6px; font-family: var(--mono); font-size: var(--fs-note); }
 
-/* Judge score by case: unedited to edited on a small line */
-.score-table td { vertical-align: middle; }
-.score-cell { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.score-num { font-size: var(--fs-small); min-width: 64px; }
-.score-grid { stroke: var(--line); stroke-width: 1; }
-.score-line { stroke: var(--line-strong); stroke-width: 2; stroke-linecap: round; }
-.score-before { fill: var(--surface); stroke: var(--fg); stroke-width: 1.75; }
-.score-after { fill: var(--fg); stroke: var(--surface); stroke-width: 1.5; }
-.score-mark { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.score-mark.before { border: 1.75px solid var(--fg); }
-.score-mark.after { background: var(--fg); }
-
 /* Cells shaded by a number: leakage, or a score's shift */
 td.leak { background: color-mix(in srgb, var(--secret) calc(var(--l) * 40%), transparent); }
 td.shift-up { background: color-mix(in srgb, var(--up) calc(var(--s) * 38%), transparent); }
@@ -29,27 +17,115 @@ td.shift-down { background: color-mix(in srgb, var(--down) calc(var(--s) * 38%),
 .delta { color: var(--muted); font-size: var(--fs-note); margin-left: 6px; }
 
 /* ---------- A run's cases ---------- */
-.variations { margin: 12px 0 14px; }
-.variations-label { margin: 12px 0 6px; font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .finding-text { margin: 0; font-size: var(--fs-title); line-height: 1.5; font-weight: 500; }
-.request-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.request { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
-.request-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
-.request-n { color: var(--faint); font-size: var(--fs-label); }
-.request-span { font-family: var(--mono); font-size: var(--fs-small); overflow-wrap: anywhere; }
-.request-body { margin-top: 8px; }
-.request-body dd { font-size: var(--fs-ui); }
-.request-why { display: block; color: var(--muted); }
 .prompt-bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
 .prompt-view { border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 12px 14px; background: var(--surface); display: grid; gap: 8px; }
 
-/* The score grid (score-grid.js): as tall as its rows for a short run, and a colour per outcome. */
-.score-grid { height: auto; }
-.score-grid.ag-theme-quartz, .score-grid.ag-theme-quartz-dark { min-height: 120px; }
-.score-grid .ag-layout-normal { height: 640px; }
-.score-grid .read-right { color: var(--pass); }
-.score-grid .read-unsure { color: var(--warn); }
-.score-grid .read-wrong { color: var(--fail); }
 /* What the judge said (samples.js): the unedited reads beside the edited ones. */
 .said-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 12px; }
 @media (max-width: 860px) { .said-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- A run's results (pages/runs/results.js) ---------- */
+
+.results-table tr.baseline td { background: var(--sunken); }
+.results-table td.bar-cell { width: 40%; }
+.results-table td.bar-cell .bar { width: 100%; }
+
+/* ---------- A run's cases (pages/runs/case-list.js): filter groups, strip, list ---------- */
+
+.case-view { display: grid; gap: 12px; }
+.case-filters { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.case-search { margin-left: auto; width: 150px; font: var(--fs-note) var(--sans); background: var(--surface); color: var(--fg);
+  border: 1px solid var(--line-strong); border-radius: var(--radius); padding: 4px 8px; }
+
+.case-strip { padding: 10px 12px; display: grid; gap: 6px; }
+.strip-label { font-size: var(--fs-label); color: var(--faint); }
+.strip-row { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 4px; }
+.strip-sq { display: inline-block; width: 16px; height: 16px; padding: 0; border: 0; border-radius: var(--radius-xs);
+  background: var(--line); cursor: pointer; }
+.strip-sq.right { background: var(--right); }
+.strip-sq.unsure { background: var(--unsure); }
+.strip-sq.wrong { background: var(--wrong); }
+.strip-sq.dim { opacity: 0.25; }
+.strip-sq.open { outline: 2px solid var(--fg); outline-offset: 1px; }
+
+.case-browser { grid-template-columns: 240px minmax(0, 1fr); }
+.case-browser .browser-side { display: grid; gap: 10px; align-content: start; }
+.case-head, .case-table li[role="option"] { display: grid; grid-template-columns: 58px minmax(0, 1fr) 36px 40px; gap: 6px; align-items: center; }
+.case-head { padding: 0 10px; font-size: var(--fs-tiny); color: var(--faint); }
+.case-head span:nth-child(n + 3) { text-align: right; }
+.browser-list.case-table { max-height: calc(100vh - 220px); overflow-y: auto; padding: 4px 0; }
+.case-table li[role="option"] { padding: 3px 10px; min-height: 24px; }
+.case-table li span { font-size: var(--fs-note); }
+.case-table .browser-group { padding: 6px 10px 2px; font-size: var(--fs-tiny); color: var(--faint); border-top: 1px solid var(--line); }
+.case-table .browser-group:first-child { border-top: 0; }
+.case-id { font: 500 var(--fs-note) var(--mono); white-space: nowrap; }
+.case-dots { display: flex; gap: 2px; }
+.case-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-family: var(--mono); }
+.case-num.leaked { color: var(--fail); }
+.out-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
+.out-dot.right { background: var(--right); }
+.out-dot.unsure { background: var(--unsure); }
+.out-dot.wrong { background: var(--wrong); }
+
+/* ---------- The open case (pages/runs/case-detail.js, case-log.js) ---------- */
+
+.case-view .browser-detail { display: grid; gap: 18px; align-content: start; }
+.case-bar { display: flex; gap: 16px; align-items: center; }
+.case-bar .small { margin-left: auto; }
+.case-step { display: flex; gap: 12px; align-items: center; font-size: var(--fs-note); color: var(--muted); }
+.case-step .link-btn:disabled { color: var(--faint); cursor: default; text-decoration: none; }
+.case-step kbd { font: var(--fs-label) var(--mono); border: 1px solid var(--line-strong); border-radius: var(--radius-xs); padding: 0 4px; }
+.case-title h3 { margin: 0; font-size: var(--fs-heading); }
+.case-facts { grid-auto-columns: auto; grid-template-columns: 130px 130px minmax(0, 1fr); }
+.case-facts dd { font-size: var(--fs-note); }
+.case-sec { display: grid; gap: 8px; min-width: 0; }
+.case-sec > h4, .case-sec-head h4 { margin: 0; font: 600 var(--fs-label) var(--sans); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.case-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.case-reads td.track-cell { width: 34%; }
+.case-reads tr.pick-row { cursor: pointer; }
+.case-reads tr.pick-row.on td { background: var(--accent-soft); }
+.case-reads tr.pick-row.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+
+/* The log: line, three marks, text; lines outside the report are dimmed. */
+.log-table { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); max-height: 560px; overflow-y: auto; }
+.log-row { display: grid; grid-template-columns: 76px 52px 60px 44px minmax(0, 1fr); gap: 8px; padding: 3px 12px;
+  border-bottom: 1px solid var(--sunken); font: var(--fs-note)/1.55 var(--mono); }
+.log-row.outside { color: var(--faint); }
+.log-head { position: sticky; top: 0; background: var(--sunken); font: 500 var(--fs-label) var(--sans); color: var(--muted);
+  border-bottom: 1px solid var(--line); }
+.log-id { color: var(--faint); }
+.log-mark { color: var(--accent); font-weight: 600; text-align: center; }
+.log-text { min-width: 0; overflow-wrap: anywhere; }
+.log-gap { padding: 3px 12px 3px 276px; font-size: var(--fs-label); color: var(--faint); background: var(--sunken);
+  border-bottom: 1px solid var(--line); }
+
+.kv { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: var(--fs-note); }
+.kv dt { color: var(--faint); }
+.kv dd { margin: 0; line-height: 1.5; }
+
+@media (max-width: 860px) {
+  .case-browser { grid-template-columns: minmax(0, 1fr); }
+  .browser-list.case-table { max-height: 320px; }
+  .case-facts { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; }
+  .log-row { grid-template-columns: 72px 24px 24px 24px minmax(0, 1fr); }
+  .log-gap { padding-left: 12px; }
+  .kv { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Edits: one row per kind of request; a row opens on its spans and the reasons given. */
+.edits { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.edit-head, .edit-row > summary { display: grid; grid-template-columns: minmax(120px, 1fr) 64px minmax(0, 2fr) minmax(110px, 1fr); gap: 12px;
+  align-items: baseline; padding: 6px 12px; font-size: var(--fs-note); }
+.edit-head { font: 500 var(--fs-label) var(--sans); color: var(--muted); background: var(--sunken); }
+.edit-row { border-top: 1px solid var(--line); }
+.edit-row > summary { cursor: pointer; list-style: none; }
+.edit-row > summary::-webkit-details-marker { display: none; }
+.edit-row[open] > summary { background: var(--accent-soft); }
+.edit-n { font-variant-numeric: tabular-nums; }
+.edit-row > summary > span { min-width: 0; }
+.edit-became { white-space: normal; overflow-wrap: anywhere; }
+.edit-why { padding: 4px 12px 8px; font-size: var(--fs-note); }
+.edit-why h5 { margin: 4px 0; font-size: var(--fs-label); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.edit-why ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+

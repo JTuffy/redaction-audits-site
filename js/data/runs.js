@@ -1,11 +1,11 @@
 /* Recorded runs: the ledger (research/runs/ledger.jsonl), each run's results, what kind of run it is, and
    the links to its page and the cases it read. */
 
-import { stampOf } from "../lib/format.js?v=2275844be3";
-import { withQuery } from "../lib/view-state.js?v=2275844be3";
-import { judgeName } from "./constants.js?v=2275844be3";
-import { datasetOfVersion, versionOf } from "./datasets.js?v=2275844be3";
-import { lazyJson, SITE } from "./site.js?v=2275844be3";
+import { stampOf } from "../lib/format.js?v=da572d115d";
+import { withQuery } from "../lib/view-state.js?v=da572d115d";
+import { judgeName } from "./constants.js?v=da572d115d";
+import { datasetOfVersion, versionOf } from "./datasets.js?v=da572d115d";
+import { lazyJson, SITE } from "./site.js?v=da572d115d";
 
 export const ledgerEntry = (name) => SITE.ledger.find((e) => e.name === name);
 export const p1Run = (name) => SITE.runs.find((r) => r.name === name);
@@ -25,31 +25,51 @@ export function runHref(name, tab = "", changes = {}) {
 }
 
 /* Run names in escaped text as links to their pages (a stopped run names its replacement). */
-export const linkRunNames = (html) => html.replace(/\b(p1|ablation)-[a-z]+(?:-[a-z_]+)?-\d{8}T\d{6}Z\b/g, (n) => `<a class="mono" href="${runHref(n)}">${n}</a>`);
+export const linkRunNames = (html) =>
+  html.replace(
+    /\b(p1|ablation)-[a-z]+(?:-[a-z_]+)?-\d{8}T\d{6}Z\b/g,
+    (n) => `<a class="mono" href="${runHref(n)}">${n}</a>`,
+  );
 
 /* The benchmark case a run read, in its set, when the build it read ships with the site; else null. */
 export function caseHref(e, id) {
-  const c = e?.config || {}, v = versionOf(c.data);
+  const c = e?.config || {},
+    v = versionOf(c.data);
   const b = SITE.builds.find((x) => x.version === v && x.key === (c.split || "dev"));
   const d = b && datasetOfVersion(v, b.key);
-  return d ? withQuery(`#/simulator/${d.name}/cases/${encodeURIComponent(id)}`, { version: v === d.current ? null : v }) : null;
+  return d
+    ? withQuery(`#/simulator/${d.name}/cases/${encodeURIComponent(id)}`, {
+        version: v === d.current ? null : v,
+      })
+    : null;
 }
 
 /* Every recorded run, newest first. The ledger is the record: a results folder it never recorded
    (a smoke test, a killed run) isn't listed. */
 export function allRuns() {
-  return [...SITE.ledger].sort((a, b) => (stampOf(b.name) || "").localeCompare(stampOf(a.name) || ""));
+  return [...SITE.ledger].sort((a, b) =>
+    (stampOf(b.name) || "").localeCompare(stampOf(a.name) || ""),
+  );
 }
 
 /* A run's type (Redaction run, Ablation, Judge only, Re-ask): set by Python (site/runs.py run_type). */
-export const runType = (e) => { const t = e.type ?? "P1"; return t === "P1" ? "Redaction run" : t; };
+export const runType = (e) => {
+  const t = e.type ?? "P1";
+  return t === "P1" ? "Redaction run" : t;
+};
 
 /* Why a run doesn't count, if it doesn't: a smoke batch, a pilot, or one stopped early and
    replaced. Python stamps each ledger row with its batch, part, counted, replaced and archived
    (site/runs.py load_ledger). */
 export const runStatus = (e) => (e.batch !== "result" ? e.batch : e.replaced ? "replaced" : "");
-/* What sets a run apart in the run log and on its page: its status, and archived data. */
-export const runFlags = (e) => [runStatus(e), e.archived ? "archived data" : ""].filter(Boolean);
+/* What sets a run apart in the run log and on its page: its status, archived data, and a
+   protocol earlier than the one in use (no timestamps, or requests under v1). */
+export const runFlags = (e) =>
+  [
+    runStatus(e),
+    e.archived ? "archived data" : "",
+    e.earlier_protocol ? "earlier protocol" : "",
+  ].filter(Boolean);
 
 /* The commit a run ran at, shortened as git shows it. */
 export const shortCommit = (e) => (e.commit ? String(e.commit).slice(0, 7) : "");
@@ -69,6 +89,11 @@ export function leakageInvalid(name) {
 export const countedSince = (iso) => {
   if (!iso) return 0;
   const after = new Date(iso);
-  return allRuns().filter((e) => e.counted && e.recorded_at && new Date(e.recorded_at) > after).length;
+  return allRuns().filter((e) => e.counted && e.recorded_at && new Date(e.recorded_at) > after)
+    .length;
 };
-export const tokensOf = (e) => Object.values(e?.config?.tokens || {}).reduce((a, t) => a + (t.input_tokens || 0) + (t.output_tokens || 0), 0);
+export const tokensOf = (e) =>
+  Object.values(e?.config?.tokens || {}).reduce(
+    (a, t) => a + (t.input_tokens || 0) + (t.output_tokens || 0),
+    0,
+  );

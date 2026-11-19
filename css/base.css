@@ -27,17 +27,14 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   color: var(--muted); border-radius: var(--radius); padding: 5px 10px; font: inherit; font-size: var(--fs-small); cursor: pointer; white-space: nowrap; }
 .search-btn:hover { color: var(--fg); border-color: var(--line-strong); }
 .search-btn kbd { font: var(--fs-label) var(--mono); color: var(--faint); }
-.nav-sub { display: none; } /* the sidebar's second level; on a narrow screen each tab's own bar shows it */
 @media (min-width: 1001px) { /* a sidebar: the sections and their sub-pages down the left, the page beside it */
   body { display: grid; grid-template-columns: 208px minmax(0, 1fr); align-items: start; }
   .top { height: 100vh; border-bottom: 0; border-right: 1px solid var(--line); }
   .top-row { flex-direction: column; align-items: stretch; gap: 14px; height: 100%; margin: 0; padding: 18px 12px 16px; }
   .brand { padding: 0 10px; }
   .nav { flex-direction: column; gap: 1px; overflow: visible; }
-  .nav-sub { display: block; }
-  .nav a.nav-sub { padding: 4px 10px 4px 24px; font-size: var(--fs-small); }
   .theme-btn { margin: auto 0 0; text-align: left; }
-  main.page { max-width: 1360px; margin: 0; padding-left: 36px; padding-right: 36px; }
+  main.page, .section-tabs { max-width: 1360px; margin: 0; padding-left: 36px; padding-right: 36px; }
   .browser-list { top: 16px; }
 }
 @media (max-width: 1000px) { /* the nav wraps under the brand rather than scrolling items out of sight */
@@ -54,15 +51,20 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   .nav a[aria-current="page"]:first-child { padding-left: 8px; }
 }
 
-main.page { padding-top: 32px; padding-bottom: 80px; outline: none; display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+main.page { padding-top: 28px; padding-bottom: 80px; outline: none; display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
 main.page > *, section { min-width: 0; }
-@media (max-width: 640px) { main.page { padding-top: 24px; gap: 32px; } }
+@media (max-width: 640px) { main.page { padding-top: 20px; gap: 24px; } }
 
 /* Page head */
 h1 { font-size: var(--fs-page); font-weight: 600; letter-spacing: -0.015em; margin: 0; }
 h2 { font-size: var(--fs-title); font-weight: 600; margin: 0; }
 .sub { margin-top: 6px; color: var(--muted); font-size: var(--fs-ui); display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .sub .mono { font-size: var(--fs-small); }
+/* A page's record in one line under its title: label, value, label, value. */
+.facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; font-size: var(--fs-ui); }
+.facts div { display: flex; gap: 6px; align-items: baseline; }
+.facts dt { color: var(--faint); }
+.facts dd { margin: 0; }
 .purpose { margin: 14px 0 0; max-width: 78ch; color: var(--fg); }
 .lede { margin: 0 0 12px; max-width: 72ch; color: var(--muted); }
 .not-found { padding: 40px 0; }

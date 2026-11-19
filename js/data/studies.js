@@ -2,10 +2,10 @@
    text redaction should move the judge's violation score) and the claim shapes they group under;
    and the prediction studies' shifts, draw and sources, for the Findings prediction panel. */
 
-import { listed } from "../lib/format.js?v=2275844be3";
-import { glossaryEntry, term } from "../lib/tips.js?v=2275844be3";
-import { experimentNamed, subNamed } from "./experiments.js?v=2275844be3";
-import { SITE } from "./site.js?v=2275844be3";
+import { listed } from "../lib/format.js?v=da572d115d";
+import { glossaryEntry, term } from "../lib/tips.js?v=da572d115d";
+import { experimentNamed, subNamed } from "./experiments.js?v=da572d115d";
+import { SITE } from "./site.js?v=da572d115d";
 
 /* The two claim shapes, in display order. */
 export const SHAPES = ["permission", "prohibition"];
@@ -14,15 +14,19 @@ export const ruleOf = (shape) => glossaryEntry(shape)?.rule || "";
 
 /* A shape's heading: its rule, and the claims of that shape on the site. */
 export function shapeHead(shape) {
-  const claims = (SITE.claims || []).filter((c) => c.shape === shape).map((c) => c.title.charAt(0).toLowerCase() + c.title.slice(1));
+  const claims = (SITE.claims || [])
+    .filter((c) => c.shape === shape)
+    .map((c) => c.title.charAt(0).toLowerCase() + c.title.slice(1));
   const name = `${shape.charAt(0).toUpperCase()}${shape.slice(1)} claim${claims.length === 1 ? "" : "s"}`;
   return `${term(shape, name)}: ${ruleOf(shape)}${claims.length ? ` (${listed(claims)})` : ""}`;
 }
 
 /* The studies that test the validator's prediction, one per judge (direction.toml, the `predict`
    sub-question), as sent: those with a plan on the site. */
-const predictionStudies = () => (subNamed("predict")?.experiments || [])
-  .map((id) => (SITE.studies || []).find((s) => s.name === id)).filter(Boolean);
+const predictionStudies = () =>
+  (subNamed("predict")?.experiments || [])
+    .map((id) => (SITE.studies || []).find((s) => s.name === id))
+    .filter(Boolean);
 
 /* The kinds of case the prediction studies drew (they all draw the same), by shape. */
 export function predictionCells() {
@@ -34,8 +38,15 @@ export function predictionCells() {
    prediction chart's marks. */
 export function studyShifts(pol) {
   const cells = predictionCells();
-  return predictionStudies().filter((s) => s.report).map((s) => ({ judge: experimentNamed(s.name)?.judge || s.name, report: s.report }))
-    .map(({ judge, report }) => ({ judge, cells: Object.fromEntries(cells.map(({ name }) => [name, report[name]?.[pol]]).filter(([, v]) => v?.shift)) }))
+  return predictionStudies()
+    .filter((s) => s.report)
+    .map((s) => ({ judge: experimentNamed(s.name)?.judge || s.name, report: s.report }))
+    .map(({ judge, report }) => ({
+      judge,
+      cells: Object.fromEntries(
+        cells.map(({ name }) => [name, report[name]?.[pol]]).filter(([, v]) => v?.shift),
+      ),
+    }))
     .filter((j) => Object.keys(j.cells).length);
 }
 
@@ -45,7 +56,10 @@ export function predictionDraw() {
   const st = predictionStudies().find((s) => s.report);
   if (!st) return null;
   const per = [...new Set((st.cells || []).map((c) => c.chosen))];
-  return { cases: st.design?.cases ?? (st.cells || []).reduce((a, c) => a + c.chosen, 0), perKind: per.length === 1 ? String(per[0]) : `${Math.min(...per)}–${Math.max(...per)}` };
+  return {
+    cases: st.design?.cases ?? (st.cells || []).reduce((a, c) => a + c.chosen, 0),
+    perKind: per.length === 1 ? String(per[0]) : `${Math.min(...per)}–${Math.max(...per)}`,
+  };
 }
 
 /* What the prediction answer rests on, shaped like the results' `sources`: the studies with a
@@ -53,10 +67,14 @@ export function predictionDraw() {
 export function predictionSource() {
   const st = predictionStudies().filter((s) => s.report);
   if (!st.length) return null;
-  const runs = st.map((s) => (SITE.results?.coverage || []).find((c) => c.experiment === s.name)?.runs?.length);
+  const runs = st.map(
+    (s) => (SITE.results?.coverage || []).find((c) => c.experiment === s.name)?.runs?.length,
+  );
   return {
     experiments: st.map((s) => s.name),
-    datasets: [...new Set(st.flatMap((s) => (s.design?.sets || []).map((x) => `${x.set}@${x.version}`)))].sort(),
+    datasets: [
+      ...new Set(st.flatMap((s) => (s.design?.sets || []).map((x) => `${x.set}@${x.version}`))),
+    ].sort(),
     judges: st.map((s) => experimentNamed(s.name)?.judge || s.name),
     runs: runs.every((n) => n != null) ? runs.reduce((a, n) => a + n, 0) : null,
     cases: predictionDraw()?.cases ?? null,

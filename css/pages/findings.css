@@ -25,10 +25,6 @@
 .answer-table th:not(:first-child), .answer-table td:not(:first-child) { white-space: nowrap; }
 .answer-table tr.baseline-row td { color: var(--muted); }
 
-.seg-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.seg-toggle button { font: inherit; font-size: var(--fs-note); padding: 3px 10px; border: 0; background: var(--surface); color: var(--muted); cursor: pointer; }
-.seg-toggle button + button { border-left: 1px solid var(--line); }
-.seg-toggle button[aria-pressed="true"] { background: var(--accent-soft); color: var(--fg); }
 
 /* The prediction chart: one row per cell, predicted side shaded, each judge a mark with its interval */
 table.shift-chart td.shift-cell { width: 55%; min-width: 240px; padding-top: 4px; padding-bottom: 4px; }
@@ -58,3 +54,10 @@ tr.shift-axis td:last-child { display: flex; justify-content: space-between; gap
   table.shift-chart tr.shift-axis td:not(:last-child) { display: none; }
   table.shift-chart tr.shift-axis td:last-child { display: flex; }
 }
+.findings-headline h3 { margin: 22px 0 8px; }
+.findings-earlier { margin-top: 36px; }
+.findings-earlier > summary h2 { display: inline; }
+.findings-earlier > summary p { margin: 4px 0 0; }
+.findings-headline td:first-child { max-width: 170px; }
+.findings-headline td:first-child .small { overflow-wrap: anywhere; }
+.findings-headline th, .findings-headline td { padding-left: 8px; padding-right: 8px; }

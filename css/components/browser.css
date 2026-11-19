@@ -13,9 +13,11 @@
 .browser-id { font-weight: 500; }
 .browser-list .browser-id { font-size: var(--fs-ui); }
 .browser-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.browser-side { position: sticky; top: 72px; display: grid; gap: 8px; }
+.browser-side .browser-list { position: static; }
 @media (max-width: 860px) {
   .browser { grid-template-columns: minmax(0, 1fr); }
-  .browser-list { max-height: 260px; position: static; }
+  .browser-list, .browser-side { max-height: 260px; position: static; }
 }
 
 .browser-detail { min-width: 0; display: grid; gap: 22px; align-content: start; }

@@ -22,3 +22,10 @@ tr.sel td { background: var(--accent-soft); }
 
 table.labelled td { white-space: normal; vertical-align: top; }
 table.labelled td:first-child { font-weight: 500; white-space: nowrap; }
+/* On a narrow screen a wide table scrolls inside its box, its first column held in place so each
+   row keeps its name. */
+@media (max-width: 1000px) {
+  .scroll > table th:first-child, .scroll > table td:first-child { position: sticky; left: 0; z-index: 1; }
+  .scroll > table td:first-child { background: var(--surface); }
+  .scroll > table tr.sel td:first-child, .scroll > table tr.link:hover td:first-child { background: var(--accent-soft); }
+}

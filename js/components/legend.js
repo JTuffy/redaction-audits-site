@@ -7,6 +7,7 @@ export const swatch = (tone) => `<i class="legend-swatch ${tone}" aria-hidden="t
 
 /* Items are [mark, label] or [mark, label, value]; `note` follows them as plain text. */
 export function legend(items, { note = "", stacked = false, cls = "" } = {}) {
-  const item = ([mark, label, value]) => `<span class="legend-item">${mark}<span>${label}</span>${value != null ? `<span class="legend-value">${value}</span>` : ""}</span>`;
+  const item = ([mark, label, value]) =>
+    `<span class="legend-item">${mark}<span>${label}</span>${value != null ? `<span class="legend-value">${value}</span>` : ""}</span>`;
   return `<div class="legend${stacked ? " stacked" : ""}${cls ? ` ${cls}` : ""}">${items.map(item).join("")}${note ? `<span class="legend-note">${note}</span>` : ""}</div>`;
 }

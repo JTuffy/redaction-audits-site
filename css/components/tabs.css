@@ -5,3 +5,9 @@
 .tabs a:hover { color: var(--fg); }
 .tabs a[aria-current="page"] { color: var(--fg); border-bottom-color: var(--fg); font-weight: 500; }
 .tabs a.ext { margin-left: auto; font-size: var(--fs-ui); }
+
+/* The section's pages, above every page in a section with more than one (Results, Experiments,
+   Data); the router fills it. */
+.section-tabs { padding-top: 14px; }
+.section-tabs .tabs { margin-top: 0; }
+.section-tabs[hidden] { display: none; }

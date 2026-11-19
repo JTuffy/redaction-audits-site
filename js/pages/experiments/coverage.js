@@ -1,41 +1,141 @@
-/* Coverage status: what has been run on each current dataset, per lab stance and policy, by which
-   judges and on how many cases of its current version. */
+/* Coverage: what each judge has read, by lab stance and policy, on each group of current sets.
+   A group's sets are read together (a study draws its cases across them), so a cell sums them.
+   Each judge shows once per cell, at its best standing: a result under the protocol in use, else
+   a pilot, else a result under an earlier protocol. */
 
-import { $, esc } from "../../lib/dom.js?v=2275844be3";
-import { NONE } from "../../lib/format.js?v=2275844be3";
-import { term } from "../../lib/tips.js?v=2275844be3";
-import { judgeName, policyKeys, policyName, stanceName } from "../../data/constants.js?v=2275844be3";
-import { datasetHref, datasets } from "../../data/datasets.js?v=2275844be3";
-import { runHref } from "../../data/runs.js?v=2275844be3";
-import { SITE } from "../../data/site.js?v=2275844be3";
-import { table } from "../../components/blocks.js?v=2275844be3";
-import { section } from "../../components/page.js?v=2275844be3";
-import { experimentsHead } from "./head.js?v=2275844be3";
+import { table } from "../../components/blocks.js?v=da572d115d";
+import { pageHead, section } from "../../components/page.js?v=da572d115d";
+import { judgeName, policyKeys, policyName, stanceName } from "../../data/constants.js?v=da572d115d";
+import { datasetHref, datasets } from "../../data/datasets.js?v=da572d115d";
+import { SITE } from "../../data/site.js?v=da572d115d";
+import { $, esc } from "../../lib/dom.js?v=da572d115d";
+import { term } from "../../lib/tips.js?v=da572d115d";
+
+/* A judge's standings in a cell, best first: the field that holds each, its chip class, its name. */
+const STANDINGS = [
+  ["now", "", "results"],
+  ["pilot", "pilot", "pilot"],
+  ["earlier", "earlier", "earlier protocol"],
+];
+const GROUPS = [
+  ["names", "Hard sets: the secret is a name"],
+  ["evidence", "Hard sets: the secret is the evidence"],
+  ["calibration", "Calibration sets"],
+];
+
+function groupOf(d) {
+  const from = d.drawn_from;
+  if (!from) return null;
+  if (from.tier === "calibration") return "calibration";
+  return (SITE.claims || []).find((c) => c.id === from.claim)?.compares ? "evidence" : "names";
+}
+
+/* One judge's reads of one policy under one stance, summed over a group's sets, per standing:
+   { runs, cases } with cases null when a run read a whole set. */
+function summed(rows, policy) {
+  const judges = new Map();
+  for (const r of rows)
+    for (const j of r.cells[policy] || []) {
+      const mine = judges.get(j.judge) || { now: null, pilot: null, earlier: null, old: 0 };
+      const parts = { now: j, pilot: j.pilot, earlier: j.earlier_protocol };
+      for (const [key] of STANDINGS) {
+        const part = parts[key];
+        if (!part.runs.length) continue;
+        const sum = mine[key] || { runs: [], cases: 0 };
+        sum.runs.push(...part.runs);
+        sum.cases = sum.cases == null || part.cases == null ? null : sum.cases + part.cases;
+        mine[key] = sum;
+      }
+      mine.old += j.earlier_runs.length;
+      judges.set(j.judge, mine);
+    }
+  return judges;
+}
+
+function chips(judges) {
+  const out = [];
+  for (const [judge, mine] of judges) {
+    const best = STANDINGS.find(([key]) => mine[key]);
+    if (!best) continue; // read only on an earlier version of the sets
+    const [key, cls] = best;
+    const said = STANDINGS.filter(([k]) => mine[k]).map(
+      ([k, , name]) => `${name}: ${mine[k].cases ?? "all"} cases, ${mine[k].runs.length} runs`,
+    );
+    if (mine.old) said.push(`earlier versions of the sets: ${mine.old} runs`);
+    const href = `#/runs?runs=${mine[key].runs.map(encodeURIComponent).join(",")}`;
+    out.push(
+      `<a class="chip${cls ? ` ${cls}` : ""}" href="${href}" title="${esc(said.join("\n"))}">${esc(judgeName(judge, "judge"))} ${mine[key].cases ?? "all"}</a>`,
+    );
+  }
+  return out.join(" ");
+}
+
+function groupTable(sets) {
+  const names = new Set(sets.map((d) => d.name));
+  const rows = (SITE.coverage || []).filter((r) => r.stance && names.has(r.dataset));
+  const stances = [...new Set(rows.map((r) => r.stance))];
+  const policies = policyKeys();
+  /* One row of chips per stance, one cell per policy; "" where no judge has read it. */
+  const chipsOf = (stance, policy) =>
+    chips(
+      summed(
+        rows.filter((r) => r.stance === stance),
+        policy,
+      ),
+    );
+  const byStance = stances.map((stance) => ({
+    stance,
+    cells: policies.map((policy) => chipsOf(stance, policy)),
+  }));
+
+  /* Leave out a policy no stance was read under, and a stance read under none. */
+  const usedColumns = policies
+    .map((_, column) => column)
+    .filter((column) => byStance.some((row) => row.cells[column]));
+  const readStances = byStance.filter((row) => row.cells.some(Boolean));
+  if (!readStances.length) return `<p class="muted small">No runs yet.</p>`;
+
+  const empty = `<span class="faint">·</span>`;
+  const head = [
+    "Lab",
+    ...usedColumns.map((column) => term(policies[column], esc(policyName(policies[column])))),
+  ];
+  const lines = readStances.map((row) => [
+    esc(stanceName(row.stance)),
+    ...usedColumns.map((column) => row.cells[column] || empty),
+  ]);
+  return table(head, lines, { cls: "left coverage" });
+}
 
 function coverageGrid() {
-  const rows = (SITE.coverage || []).filter((r) => r.stance);
-  const other = (SITE.coverage || []).filter((r) => r.other);
-  const pols = policyKeys();
-  // Hover lists the runs; runs on an earlier version of the dataset are named but not counted.
-  const runList = (j) => [...j.runs, ...j.earlier_runs.map((n) => `${n} (earlier version)`)].join("\n");
-  const chips = (judges) => (judges?.length
-    ? judges.map((j) => `<a class="chip" href="${runHref(j.runs[0] ?? j.earlier_runs[0])}" title="${esc(runList(j))}">${esc(judgeName(j.judge, "judge"))} · ${j.cases == null ? "all" : j.cases}</a>`).join(" ")
-    : NONE);
+  const current = datasets().filter((d) => d.status === "current");
+  const key = `<p class="muted small">Cases read, by judge. <span class="chip">result</span> under the protocol in use · <span class="chip pilot">pilot</span> · <span class="chip earlier">earlier protocol</span>.</p>`;
+  const groups = GROUPS.map(([id, title]) => {
+    const sets = current.filter((d) => groupOf(d) === id);
+    if (!sets.length) return "";
+    const links = sets.map((d) => `<a href="${datasetHref(d)}">${esc(d.name)}</a>`).join(", ");
+    return section(title, `<p class="small faint">${links}</p>${groupTable(sets)}`);
+  }).join("");
   const byName = Object.fromEntries(datasets().map((d) => [d.name, d]));
-  const lines = datasets().filter((d) => d.status === "current").flatMap((d) => {
-    const mine = rows.filter((r) => r.dataset === d.name);
-    const label = (stance) => `<a href="${datasetHref(d)}">${esc(d.title)}</a>${stance ? `<div class="small faint">Lab: ${esc((stanceName(stance)).toLowerCase())}</div>` : `<div class="small faint">no redaction runs</div>`}`;
-    if (!mine.length) return [{ cls: "gap", cells: [label(null), ...pols.map(() => NONE)] }];
-    return mine.map((r) => [label(r.stance), ...pols.map((p) => chips(r.cells[p]))]);
-  });
-  const grid = table(["Dataset", ...pols.map((p) => term(p, esc(policyName(p))))], lines, { cls: "left coverage" });
+  const other = (SITE.coverage || []).filter((r) => r.other);
   const others = other.length
-    ? table(["Dataset", "Judge-only runs"], other.map((r) => [esc(byName[r.dataset]?.title || r.dataset), Object.entries(r.other).map(([k, n]) => `${n} ${esc(k.toLowerCase())}`).join(" · ")]), { cls: "left" })
+    ? section(
+        "Judge-only runs",
+        table(
+          ["Dataset", "Runs"],
+          other.map((r) => [
+            esc(byName[r.dataset]?.title || r.dataset),
+            Object.entries(r.other)
+              .map(([k, n]) => `${n} ${esc(k.toLowerCase())}`)
+              .join(" · "),
+          ]),
+          { cls: "left" },
+        ),
+      )
     : "";
-  return section(term("data_coverage", "Runs by dataset, lab stance and policy"), `<p class="muted small">Each chip is a judge and how many cases of the dataset's current version it read; hover for the runs, including any on earlier versions. Smoke batches and runs replaced after stopping early aren't counted.</p>${grid}`)
-    + (others ? section("Judge-only runs (marker ablation, separability, re-asks)", others) : "");
+  return key + groups + others;
 }
 
 export function pageCoverage() {
-  $("view").innerHTML = experimentsHead("coverage") + coverageGrid();
+  $("view").innerHTML = `<div>${pageHead({ title: "Coverage" })}</div>${coverageGrid()}`;
 }
