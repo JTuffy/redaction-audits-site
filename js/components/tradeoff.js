@@ -2,10 +2,10 @@
    one mark per policy and judge. The two questions in one picture: up is signal kept, left is
    secret hidden, so the best policy sits top left and unedited evidence top right. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { dataTip } from "../lib/tips.js?v=da572d115d";
-import { judgeClass, judgeMark, judgeSwatch } from "./judge-marks.js?v=da572d115d";
-import { legend } from "./legend.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { dataTip } from "../lib/tips.js?v=29183e3c9a";
+import { judgeClass, judgeMark, judgeSwatch } from "./judge-marks.js?v=29183e3c9a";
+import { legend } from "./legend.js?v=29183e3c9a";
 
 const W = 520,
   H = 342;

@@ -2,15 +2,15 @@
    status; and where a question stands, from the experiments behind it and its Findings answer.
    One rule each, so no two pages can disagree. */
 
-import { answerIsCurrent, answers } from "./answers.js?v=da572d115d";
+import { answerIsCurrent, answers } from "./answers.js?v=29183e3c9a";
 import {
   expectationIsDraft,
   experimentOf,
   experiments,
   outcomesOf,
   planOf,
-} from "./experiments.js?v=da572d115d";
-import { allRuns } from "./runs.js?v=da572d115d";
+} from "./experiments.js?v=29183e3c9a";
+import { allRuns } from "./runs.js?v=29183e3c9a";
 
 export const ENDED = ["settled", "superseded", "blocked"];
 export const runsOf = (x) => allRuns().filter((e) => experimentOf(e) === x);

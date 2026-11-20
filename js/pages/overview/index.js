@@ -2,14 +2,14 @@
    `main_question`), and the three experimental assets. Each sub-question shows the Findings answer
    for it, so the two pages can't disagree. */
 
-import { fields, fold } from "../../components/blocks.js?v=da572d115d";
-import { pageHead, section } from "../../components/page.js?v=da572d115d";
-import { questionBadge } from "../../components/question-status.js?v=da572d115d";
-import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=da572d115d";
-import { experimentHref, experiments, mainQuestions, outcomesOf } from "../../data/experiments.js?v=da572d115d";
-import { questionState } from "../../data/progress.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
+import { fields, fold } from "../../components/blocks.js?v=29183e3c9a";
+import { pageHead, section } from "../../components/page.js?v=29183e3c9a";
+import { questionBadge } from "../../components/question-status.js?v=29183e3c9a";
+import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=29183e3c9a";
+import { experimentHref, experiments, mainQuestions, outcomesOf } from "../../data/experiments.js?v=29183e3c9a";
+import { questionState } from "../../data/progress.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
 
 function evidenceOf(ids) {
   return ids

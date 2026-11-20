@@ -2,14 +2,14 @@
    by violation type. The tables come computed from Python (domain/measures/sample_metrics.py): one
    definition per number. */
 
-import { badge, fold, num, table } from "../../components/blocks.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { policyName } from "../../data/constants.js?v=da572d115d";
-import { leakageInvalid } from "../../data/runs.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { f2, human } from "../../lib/format.js?v=da572d115d";
-import { SETS } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
+import { badge, fold, num, table } from "../../components/blocks.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { policyName } from "../../data/constants.js?v=29183e3c9a";
+import { leakageInvalid } from "../../data/runs.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f2, human } from "../../lib/format.js?v=29183e3c9a";
+import { SETS } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
 
 function resultsTable(r) {
   const noLeak = leakageInvalid(r.name); // the dataset fails its leakage check: no number to show

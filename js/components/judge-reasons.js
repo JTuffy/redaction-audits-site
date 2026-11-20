@@ -2,8 +2,8 @@
    (right, unsure or wrong), and the reason the judge gave. `reads` holds [score, reason, outcome]
    triples, as the build writes a run's reasons file. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { sc } from "../lib/format.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { sc } from "../lib/format.js?v=29183e3c9a";
 
 const NO_REASON = `<span class="faint">No reason recorded.</span>`;
 

@@ -1,6 +1,6 @@
 /* Word-level diff of two strings: <del> for removed text, <ins> for added. Both sides escaped. */
 
-import { esc } from "./dom.js?v=da572d115d";
+import { esc } from "./dom.js?v=29183e3c9a";
 
 export function wordDiff(a, b) {
   const split = (t) => t.match(/\s+|[^\s=]+|=/g) || [];

@@ -2,7 +2,7 @@
    cases. The list is a listbox: click, Enter or Space picks an item, the arrows, Home and End move
    the choice, and only the chosen item is in the tab order. */
 
-import { $, esc, optionAttrs, wireListbox } from "../lib/dom.js?v=da572d115d";
+import { $, esc, optionAttrs, wireListbox } from "../lib/dom.js?v=29183e3c9a";
 
 /* `items` are { id, html, chosen }, or { group } for a heading over the items after it; `detail` is
    the chosen item's markup. `above` and `below` go with the list (its controls, its legend). `cls`,

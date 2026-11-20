@@ -3,20 +3,20 @@
    and the edits; then the log, the judge's reasons, and its edits, secrets and audit folded. The
    chosen row (the URL query's `row`) picks whose edits the log, reasons and folds show. */
 
-import { badge, cell, fold, num, table } from "../../components/blocks.js?v=da572d115d";
-import { factGrid } from "../../components/facts.js?v=da572d115d";
-import { scoreTrack } from "../../components/score-track.js?v=da572d115d";
-import { clearedAt, flaggedAt, policyName } from "../../data/constants.js?v=da572d115d";
-import { simRunOf } from "../../data/datasets.js?v=da572d115d";
-import { lazyJson } from "../../data/site.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { caseName, f2 } from "../../lib/format.js?v=da572d115d";
-import { LABELS } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { query } from "../../lib/view-state.js?v=da572d115d";
-import { topSecret } from "./case-list.js?v=da572d115d";
-import { logSection } from "./case-log.js?v=da572d115d";
-import { editsSection, readsOf } from "./case-sections.js?v=da572d115d";
+import { badge, cell, fold, num, table } from "../../components/blocks.js?v=29183e3c9a";
+import { factGrid } from "../../components/facts.js?v=29183e3c9a";
+import { scoreTrack } from "../../components/score-track.js?v=29183e3c9a";
+import { clearedAt, flaggedAt, policyName } from "../../data/constants.js?v=29183e3c9a";
+import { simRunOf } from "../../data/datasets.js?v=29183e3c9a";
+import { lazyJson } from "../../data/site.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { caseName, f2 } from "../../lib/format.js?v=29183e3c9a";
+import { LABELS } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { query } from "../../lib/view-state.js?v=29183e3c9a";
+import { topSecret } from "./case-list.js?v=29183e3c9a";
+import { logSection } from "./case-log.js?v=29183e3c9a";
+import { editsSection, readsOf } from "./case-sections.js?v=29183e3c9a";
 
 const UNEDITED = "unedited";
 // A family's id is the case id's family part: "dev-f030e-..." is family f030, variant e.

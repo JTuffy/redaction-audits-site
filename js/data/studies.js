@@ -2,10 +2,10 @@
    text redaction should move the judge's violation score) and the claim shapes they group under;
    and the prediction studies' shifts, draw and sources, for the Findings prediction panel. */
 
-import { listed } from "../lib/format.js?v=da572d115d";
-import { glossaryEntry, term } from "../lib/tips.js?v=da572d115d";
-import { experimentNamed, subNamed } from "./experiments.js?v=da572d115d";
-import { SITE } from "./site.js?v=da572d115d";
+import { listed } from "../lib/format.js?v=29183e3c9a";
+import { glossaryEntry, term } from "../lib/tips.js?v=29183e3c9a";
+import { experimentNamed, subNamed } from "./experiments.js?v=29183e3c9a";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 /* The two claim shapes, in display order. */
 export const SHAPES = ["permission", "prohibition"];

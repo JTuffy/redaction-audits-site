@@ -1,8 +1,8 @@
 /* A question's status (data/progress.questionState) as a badge, the same on the Overview and the
    Experiments list. */
 
-import { term } from "../lib/tips.js?v=da572d115d";
-import { badge } from "./blocks.js?v=da572d115d";
+import { term } from "../lib/tips.js?v=29183e3c9a";
+import { badge } from "./blocks.js?v=29183e3c9a";
 
 const LABEL = {
   answered: "Answered",

@@ -2,12 +2,12 @@
    shows its id (its file name) and a version (a hash of its text). They are the templates at this
    site's commit: a run records the ones it used, and a new variant is one more file. */
 
-import { badge, fold } from "../../components/blocks.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { promptRole } from "../../data/prompts.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { ROLE, ROLES } from "../../lib/labels.js?v=da572d115d";
+import { badge, fold } from "../../components/blocks.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { promptRole } from "../../data/prompts.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { ROLE, ROLES } from "../../lib/labels.js?v=29183e3c9a";
 
 /* A template's kind: a variant of another template (its name extends that one's), or its family. */
 function kindOf(n, all) {

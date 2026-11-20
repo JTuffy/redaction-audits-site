@@ -4,8 +4,8 @@
    ("name@version"), judges, runs, cases }. `links` resolves the names: { experimentHref(id),
    datasetHref(ref) (null when the site has no such dataset), byJudge (a sort comparator) }. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { plural } from "../lib/format.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { plural } from "../lib/format.js?v=29183e3c9a";
 
 function datasetLink(ref, datasetHref) {
   const [name, version = ""] = String(ref).split("@");

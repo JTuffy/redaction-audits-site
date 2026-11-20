@@ -1,7 +1,7 @@
 /* Experiments (research/direction.toml), the questions they answer, the studies and plans behind
    them, and the runs each owns. */
 
-import { SITE } from "./site.js?v=da572d115d";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 export const experiments = () => SITE.direction?.experiment || [];
 export const experimentNamed = (id) => experiments().find((x) => x.id === id) || null;

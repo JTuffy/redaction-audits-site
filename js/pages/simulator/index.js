@@ -2,30 +2,24 @@
    (claims, secrets), its outputs (sets), and each set's page. The long write-up
    (docs/notes/pipeline.md) folds under the overview. */
 
-import { cards, flow, table } from "../../components/blocks.js?v=da572d115d";
-import { swatch } from "../../components/legend.js?v=da572d115d";
-import { writeUp } from "../../components/note.js?v=da572d115d";
-import { notFound, pageHead, section } from "../../components/page.js?v=da572d115d";
-import { datasetNamed, simSummary } from "../../data/datasets.js?v=da572d115d";
-import { codeHref } from "../../data/links.js?v=da572d115d";
-import { noteNamed } from "../../data/notes.js?v=da572d115d";
-import { ruleOf } from "../../data/studies.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { READING } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { claimCards } from "./claims.js?v=da572d115d";
-import { secretRegistry } from "./secrets.js?v=da572d115d";
-import { setPage } from "./set-page.js?v=da572d115d";
-import { setStats, setsIndex } from "./sets.js?v=da572d115d";
+import { cards, flow, table } from "../../components/blocks.js?v=29183e3c9a";
+import { swatch } from "../../components/legend.js?v=29183e3c9a";
+import { writeUp } from "../../components/note.js?v=29183e3c9a";
+import { notFound, section } from "../../components/page.js?v=29183e3c9a";
+import { datasetNamed, simSummary } from "../../data/datasets.js?v=29183e3c9a";
+import { codeHref } from "../../data/links.js?v=29183e3c9a";
+import { noteNamed } from "../../data/notes.js?v=29183e3c9a";
+import { ruleOf } from "../../data/studies.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { READING } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { claimCards } from "./claims.js?v=29183e3c9a";
+import { secretRegistry } from "./secrets.js?v=29183e3c9a";
+import { setPage } from "./set-page.js?v=29183e3c9a";
+import { setStats, setsIndex } from "./sets.js?v=29183e3c9a";
 
-// The pages under #/simulator: the sidebar's key and the page's heading. The first (no key) is
-// the validator, how cases are made and what it predicts; the others are the Data group.
-const PAGES = [
-  ["overview", "Validator"],
-  ["sets", "Sets"],
-  ["claims", "Claims"],
-  ["secrets", "Secrets"],
-];
+// The pages under #/simulator, by the key in their address; the first (no key) is the overview.
+const PAGES = ["overview", "sets", "claims", "secrets"];
 
 function overview(anchor) {
   const s = simSummary();
@@ -151,29 +145,27 @@ export function pageSimulator(arg) {
     setPage(d, rest);
     return;
   }
-  const page = PAGES.find(([key]) => key === first);
-  if (!page) {
+  if (!PAGES.includes(first)) {
     $("view").innerHTML = notFound("Sets", `set <code>${esc(first)}</code>`, [
       "#/simulator/sets",
       "All sets",
     ]);
     return;
   }
-  const [current, title] = page;
-  const head = pageHead({ title });
+  const current = first;
   if (current === "claims") {
-    $("view").innerHTML = head + claimCards();
+    $("view").innerHTML = claimCards();
     return;
   }
   if (current === "secrets") {
-    $("view").innerHTML = head + secretRegistry();
+    $("view").innerHTML = secretRegistry();
     return;
   }
   if (current === "sets") {
-    $("view").innerHTML = head + setsIndex();
+    $("view").innerHTML = setsIndex();
     return;
   }
   const view = overview(rest[0]);
-  $("view").innerHTML = head + view.html;
+  $("view").innerHTML = view.html;
   view.scroll();
 }

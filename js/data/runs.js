@@ -1,11 +1,11 @@
 /* Recorded runs: the ledger (research/runs/ledger.jsonl), each run's results, what kind of run it is, and
    the links to its page and the cases it read. */
 
-import { stampOf } from "../lib/format.js?v=da572d115d";
-import { withQuery } from "../lib/view-state.js?v=da572d115d";
-import { judgeName } from "./constants.js?v=da572d115d";
-import { datasetOfVersion, versionOf } from "./datasets.js?v=da572d115d";
-import { lazyJson, SITE } from "./site.js?v=da572d115d";
+import { stampOf } from "../lib/format.js?v=29183e3c9a";
+import { withQuery } from "../lib/view-state.js?v=29183e3c9a";
+import { judgeName } from "./constants.js?v=29183e3c9a";
+import { datasetOfVersion, versionOf } from "./datasets.js?v=29183e3c9a";
+import { lazyJson, SITE } from "./site.js?v=29183e3c9a";
 
 export const ledgerEntry = (name) => SITE.ledger.find((e) => e.name === name);
 export const p1Run = (name) => SITE.runs.find((r) => r.name === name);

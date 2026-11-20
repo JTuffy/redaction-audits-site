@@ -1,8 +1,8 @@
 /* Markdown for the notes and set cards: headings, lists, tables, status lines, folded blocks
    ("+++ Title" … "+++"), and code spans that link when `link` names a page for them. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { badge, fold, table } from "./blocks.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { badge, fold, table } from "./blocks.js?v=29183e3c9a";
 
 export const slugify = (t) =>
   String(t)

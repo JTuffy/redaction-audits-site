@@ -2,8 +2,8 @@
    were recorded after it was last edited (`data/runs.countedSince`), so a reader knows to check it
    against Findings. Nothing when no counted run is newer, or when git couldn't date the text. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { plural } from "../lib/format.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { plural } from "../lib/format.js?v=29183e3c9a";
 
 export function staleNote(editedIso, since, what) {
   if (!editedIso || !since) return "";

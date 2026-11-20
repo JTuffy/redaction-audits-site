@@ -1,7 +1,7 @@
 /* A page's head (crumbs, title, sub line, purpose), its titled sections, and the page for an id
    the site doesn't hold. */
 
-import { crumbs as trail } from "./crumbs.js?v=da572d115d";
+import { crumbs as trail } from "./crumbs.js?v=29183e3c9a";
 
 /* `crumbs` is a list of breadcrumb items (components/crumbs.js); `title`, `sub` and `purpose` are
    HTML. `facts` is the page's record in one line, [label, HTML] pairs; a falsy pair is skipped. */

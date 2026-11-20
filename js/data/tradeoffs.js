@@ -1,8 +1,8 @@
 /* What each policy costs on both sides, per judge (`SITE.results.tradeoffs`): the share of reads
    right and the judge's probability on the secret, after the edit. */
 
-import { judgeRank, viewKeys, viewName } from "./constants.js?v=da572d115d";
-import { SITE } from "./site.js?v=da572d115d";
+import { judgeRank, viewKeys, viewName } from "./constants.js?v=29183e3c9a";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 /* Generalize ran once on a 32-case slice and was dropped (on simulated data it edits exactly as
    pseudonyms do), so it would sit beside the full runs on a fifth of their cases. */

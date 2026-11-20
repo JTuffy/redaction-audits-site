@@ -2,9 +2,9 @@
    page as its full write-up. A note is { slug, title, markdown } (data/notes.js), or a page with
    its own `render()` (the glossary). */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { fold } from "./blocks.js?v=da572d115d";
-import { markdown, slugify } from "./markdown.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { fold } from "./blocks.js?v=29183e3c9a";
+import { markdown, slugify } from "./markdown.js?v=29183e3c9a";
 
 /* A note's "##" headings, in order. */
 const noteHeadings = (page) =>

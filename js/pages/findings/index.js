@@ -3,11 +3,11 @@
    earlier protocol's pooled results under the project's two questions (signal loss, secret
    leakage): each panel leads with its answer (data/answers.js), then the chart or table it rests on. */
 
-import { guessBar, readKey, readsCell } from "../../components/bars.js?v=da572d115d";
-import { cell, fold, num, segments, table } from "../../components/blocks.js?v=da572d115d";
-import { pageHead } from "../../components/page.js?v=da572d115d";
-import { sourceLine } from "../../components/source.js?v=da572d115d";
-import { tradeoffChart } from "../../components/tradeoff.js?v=da572d115d";
+import { guessBar, readKey, readsCell } from "../../components/bars.js?v=29183e3c9a";
+import { cell, fold, num, segments, table } from "../../components/blocks.js?v=29183e3c9a";
+import { factGrid } from "../../components/facts.js?v=29183e3c9a";
+import { sourceLine } from "../../components/source.js?v=29183e3c9a";
+import { tradeoffChart } from "../../components/tradeoff.js?v=29183e3c9a";
 import {
   adversaryAnswer,
   adversaryJudge,
@@ -18,7 +18,7 @@ import {
   leakTierAnswer,
   predictionAnswer,
   unsureAnswer,
-} from "../../data/answers.js?v=da572d115d";
+} from "../../data/answers.js?v=29183e3c9a";
 import {
   attackName,
   blindGuess,
@@ -33,11 +33,11 @@ import {
   stanceName,
   viewKeys,
   viewName,
-} from "../../data/constants.js?v=da572d115d";
-import { experimentHref, experimentNamed, outcomesOf, panelAsk } from "../../data/experiments.js?v=da572d115d";
-import { datasetRefHref } from "../../data/links.js?v=da572d115d";
-import { ledgerEntry } from "../../data/runs.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
+} from "../../data/constants.js?v=29183e3c9a";
+import { experimentHref, experimentNamed, outcomesOf, panelAsk } from "../../data/experiments.js?v=29183e3c9a";
+import { datasetRefHref } from "../../data/links.js?v=29183e3c9a";
+import { ledgerEntry } from "../../data/runs.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
 import {
   predictionCells,
   predictionDraw,
@@ -45,13 +45,13 @@ import {
   SHAPES,
   shapeHead,
   studyShifts,
-} from "../../data/studies.js?v=da572d115d";
-import { tradeoffPoints } from "../../data/tradeoffs.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { listed, NONE, pct, plural } from "../../lib/format.js?v=da572d115d";
-import { dataTip, term } from "../../lib/tips.js?v=da572d115d";
-import { query, setQuery } from "../../lib/view-state.js?v=da572d115d";
-import { shiftChart } from "./shift-chart.js?v=da572d115d";
+} from "../../data/studies.js?v=29183e3c9a";
+import { tradeoffPoints } from "../../data/tradeoffs.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { listed, NONE, pct, plural } from "../../lib/format.js?v=29183e3c9a";
+import { dataTip, term } from "../../lib/tips.js?v=29183e3c9a";
+import { query, setQuery } from "../../lib/view-state.js?v=29183e3c9a";
+import { shiftChart } from "./shift-chart.js?v=29183e3c9a";
 
 const TIER = { always_redact: "always-redact secrets", context: "case-by-case secrets" };
 /* A row's mean guess on one tier's secrets after the edit. */
@@ -383,7 +383,7 @@ function headlineAdversary(ids) {
   const rows = ids.flatMap(headlineRows);
   if (!rows.length) return "";
   const lab = (r) =>
-    `${esc(stanceName(r.stance))}<div class="small faint">${isScripted(r.stance) ? "a script" : esc(r.lab)} · <a class="mono" href="${experimentHref(r.experiment)}">${esc(r.experiment)}</a></div>`;
+    `<a href="${experimentHref(r.experiment)}">${esc(stanceName(r.stance))}</a><div class="small faint">${isScripted(r.stance) ? "a script" : esc(r.lab)}</div>`;
   const body = rows.map((r) => ({
     cls: r.stance === "honest" ? "baseline-row" : "",
     cells: [lab(r), term(r.policy, esc(policyName(r.policy))), ...headlineCells(r)],
@@ -395,13 +395,28 @@ function headlineAdversary(ids) {
   );
 }
 
+/* The headline's protocol and how much it rests on, as one row of facts. */
+function protocolFacts(h) {
+  const ids = [...(h.policies || []), ...(h.adversary || [])];
+  const reads = ids.map((id) => outcomesOf(experimentNamed(id))).filter(Boolean);
+  return factGrid(
+    [
+      ["Protocol", esc(h.protocol)],
+      ["Experiments", reads.length],
+      ["Runs", reads.reduce((n, o) => n + o.runs.length, 0)],
+      ["Cases", Math.max(0, ...reads.map((o) => o.cases))],
+    ],
+    "findings-facts",
+  );
+}
+
 function headline() {
   const h = SITE.direction?.headline;
   if (!h) return "";
   const body = headlinePolicies(h.policies || []) + headlineAdversary(h.adversary || []);
   if (!body) return "";
   return (
-    `<section class="findings-headline">${part(esc(h.title), esc(h.protocol))}${readsKey()}${body}` +
+    `<section class="findings-headline"><h2>${esc(h.title)}</h2>${protocolFacts(h)}${readsKey()}${body}` +
     `<p class="answer-foot faint">Verdict: share of reads right. Violations and innocent cases: share of reads wrong, with the share unsure beside it. Requests: what the lab asked for, with any refused as out of scope. Each experiment's page has the full table.</p></section>`
   );
 }
@@ -418,10 +433,9 @@ const part = (title, sub) =>
 
 export function pageFindings(anchor) {
   const R = SITE.results;
-  const head = pageHead({ title: "Findings" });
   const lead = headline();
   if (!lead && !R?.reads) {
-    $("view").innerHTML = `${head}<p class="empty">No findings yet.</p>`;
+    $("view").innerHTML = `<p class="empty">No findings yet.</p>`;
     return;
   }
   const both = R?.reads ? tradeoffChart(tradeoffPoints(), { blindGuess: blindGuess() }) : "";
@@ -449,7 +463,7 @@ export function pageFindings(anchor) {
           earlier,
           { cls: "bare findings-earlier", open: /^a-/.test(anchor || "") },
         );
-  $("view").innerHTML = `<div class="findings">${head}${lead}${history}</div>`;
+  $("view").innerHTML = `<div class="findings">${lead}${history}</div>`;
   $("view")
     .querySelectorAll(".seg-toggle button[data-pol]")
     .forEach((b) => {

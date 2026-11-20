@@ -53,6 +53,7 @@ table.coverage .chip { display: inline-block; margin: 0 4px 4px 0; }
 .grid-bar input[type="search"] { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--fg); min-width: 240px; }
 .grid-bar label { display: inline-flex; gap: 6px; align-items: center; }
 .grid-bar .link-btn { margin-left: auto; }
+.grid-bar select { max-width: 260px; }
 .run-grid { height: 640px; width: 100%; --ag-font-family: var(--sans); --ag-font-size: var(--fs-ui);
   --ag-background-color: var(--surface); --ag-foreground-color: var(--fg); --ag-header-background-color: var(--sunken);
   --ag-border-color: var(--line); --ag-row-hover-color: var(--sunken); --ag-header-foreground-color: var(--muted); }

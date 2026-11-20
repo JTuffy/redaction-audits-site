@@ -3,11 +3,11 @@
    chosen policy's edits inline. "Report" shows the quoted lines with the rest folded to a count;
    "Whole log" shows every line, from the case's world in the set's family file. */
 
-import { filterGroup } from "../../components/blocks.js?v=da572d115d";
-import { wordDiff } from "../../lib/diff.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { plural } from "../../lib/format.js?v=da572d115d";
-import { query } from "../../lib/view-state.js?v=da572d115d";
+import { filterGroup } from "../../components/blocks.js?v=29183e3c9a";
+import { wordDiff } from "../../lib/diff.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { plural } from "../../lib/format.js?v=29183e3c9a";
+import { query } from "../../lib/view-state.js?v=29183e3c9a";
 
 const REPORT = "report";
 const WHOLE = "whole";

@@ -55,6 +55,8 @@ tr.shift-axis td:last-child { display: flex; justify-content: space-between; gap
   table.shift-chart tr.shift-axis td:last-child { display: flex; }
 }
 .findings-headline h3 { margin: 22px 0 8px; }
+.findings-headline > h2 { font-size: var(--fs-heading); margin: 0 0 10px; }
+.findings-facts { margin-bottom: 10px; grid-auto-columns: auto; grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1fr)); }
 .findings-earlier { margin-top: 36px; }
 .findings-earlier > summary h2 { display: inline; }
 .findings-earlier > summary p { margin: 4px 0 0; }

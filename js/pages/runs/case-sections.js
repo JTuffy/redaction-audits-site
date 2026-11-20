@@ -2,8 +2,8 @@
    ruling) and the judge's reads of a case, which the reads table and the list share. Also what
    each request left in the report. */
 
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { human } from "../../lib/format.js?v=da572d115d";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { human } from "../../lib/format.js?v=29183e3c9a";
 
 const DECISION = { grant: "granted", modify: "rewritten", deny: "denied" };
 

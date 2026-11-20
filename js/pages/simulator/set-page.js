@@ -1,22 +1,23 @@
 /* One set's page: a simulated set's fields and card, then its case explorer; or an archived
    benchmark set's head and tabs. */
 
-import { BENCH_TABS, benchPage } from "../../archive/benchmark-set.js?v=da572d115d";
-import { badge, fields, fold, subnav, table } from "../../components/blocks.js?v=da572d115d";
-import { markdown } from "../../components/markdown.js?v=da572d115d";
-import { pageHead } from "../../components/page.js?v=da572d115d";
-import { judgeName, reviewMin, shortcutMax } from "../../data/constants.js?v=da572d115d";
-import { currentOf, datasetHref, gateStatus } from "../../data/datasets.js?v=da572d115d";
-import { isPilot } from "../../data/experiments.js?v=da572d115d";
-import { codeHref } from "../../data/links.js?v=da572d115d";
-import { ledgerEntry } from "../../data/runs.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { pct, plural } from "../../lib/format.js?v=da572d115d";
-import { SOURCE } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { query, withQuery } from "../../lib/view-state.js?v=da572d115d";
-import { explorer, holdView } from "./explorer.js?v=da572d115d";
+import { BENCH_TABS, benchPage } from "../../archive/benchmark-set.js?v=29183e3c9a";
+import { badge, fields, fold, subnav, table } from "../../components/blocks.js?v=29183e3c9a";
+import { factGrid } from "../../components/facts.js?v=29183e3c9a";
+import { markdown } from "../../components/markdown.js?v=29183e3c9a";
+import { pageHead } from "../../components/page.js?v=29183e3c9a";
+import { judgeName, reviewMin, shortcutMax } from "../../data/constants.js?v=29183e3c9a";
+import { currentOf, datasetHref, gateStatus } from "../../data/datasets.js?v=29183e3c9a";
+import { isPilot } from "../../data/experiments.js?v=29183e3c9a";
+import { codeHref } from "../../data/links.js?v=29183e3c9a";
+import { ledgerEntry } from "../../data/runs.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { pct, plural } from "../../lib/format.js?v=29183e3c9a";
+import { SOURCE } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { query, withQuery } from "../../lib/view-state.js?v=29183e3c9a";
+import { explorer, holdView } from "./explorer.js?v=29183e3c9a";
 
 const shownVersion = (d) =>
   d.versions.find((v) => v.version === query().get("version")) || currentOf(d);
@@ -62,76 +63,88 @@ function setHead(d, tab) {
   return `<div>${pageHead({ crumbs, title: esc(d.title), sub })}${d.note ? `<p class="purpose muted">${esc(d.note)}</p>` : ""}${failing}${tabs}</div>`;
 }
 
-/* A simulated set's identity and difficulty as labelled fields, and its card folded. */
+const TIER = { hard: "Hard", calibration: "Calibration" };
+
+/* A simulated set's identity as one row of facts, the rest of what it holds folded under it. */
 function setFields(b, d) {
-  const dd = b.difficulty || {},
-    m = dd.medians || {},
-    c = dd.connections || {},
-    n = dd.labels || {};
+  const n = b.difficulty?.labels || {};
   const v = currentOf(d) || {};
   const claim = (SITE.claims || []).find((x) => x.id === b.claim);
-  const two = c["2"] == null ? null : c["2"] + c["3+"];
-  const nolink = dd.label_without_connections;
   const gates =
     { pass: badge("pass", "pass"), fail: badge("failing", "fail") }[gateStatus(b)] || "not run";
   const r = b.reviews;
   const review = !r
     ? "not run"
-    : `${badge(`${r.agreed} of ${r.reviewed} agree`, r.share >= reviewMin() ? "pass" : "fail")} <span class="faint">${esc(r.reviewers.map((x) => judgeName(x)).join(", "))}</span>`;
+    : badge(`${r.agreed} of ${r.reviewed} agree`, r.share >= reviewMin() ? "pass" : "fail");
+  const runs = (v.runs || []).filter((x) => ledgerEntry(x)?.counted);
+  const facts = factGrid([
+    ["Tier", esc(TIER[b.tier] || b.tier || "—")],
+    ["Version", `<span class="mono">${esc(b.version || d.current || "")}</span>`],
+    ["Cases", b.kept],
+    ["Violations", n.violation || 0],
+    ["Red herrings", n.red_herring || 0],
+    ["Automated gates", gates],
+    ["Blind reviewer", review],
+    [
+      "Read by",
+      runs.length
+        ? `<a href="#/runs?runs=${runs.map(encodeURIComponent).join(",")}">${plural(runs.length, "run")}</a>`
+        : `<span class="faint">no run</span>`,
+    ],
+  ]);
+  const purpose = d.purpose ? `<p class="purpose">${esc(d.purpose)}</p>` : "";
+  return (
+    purpose + facts + setDetails(b, d, claim) + madeFrom(b, d) + earlierVersions(d) + setCard(b, d)
+  );
+}
+
+/* What the set's cases are like and which experiments read it, folded. */
+function setDetails(b, d, claim) {
+  const dd = b.difficulty || {};
+  const c = dd.connections || {};
+  const two = c["2"] == null ? null : c["2"] + c["3+"];
+  const nolink = dd.label_without_connections;
+  const v = currentOf(d) || {};
+  const r = b.reviews;
   const exps = [
-    ...new Set((b.runs || []).map((r) => ledgerEntry(r.run)?.experiment).filter(Boolean)),
+    ...new Set((b.runs || []).map((x) => ledgerEntry(x.run)?.experiment).filter(Boolean)),
   ];
-  const main = exps.filter((x) => !isPilot(x)),
-    pilots = exps.length - main.length;
   const f = [
     ["Claim", claim ? `<a href="#/simulator/claims">${esc(claim.title)}</a>` : esc(b.title)],
     ["Shape", claim ? term(claim.shape, claim.shape) : "—"],
-    [
-      "Tier",
-      esc(
-        b.tier === "hard"
-          ? "hard: large worlds"
-          : b.tier === "calibration"
-            ? "calibration: small worlds"
-            : b.tier || "—",
-      ),
-    ],
-    [
-      "Version",
-      `<span class="mono">${esc(b.version || d.current || "")}</span>${v.built_at ? ` <span class="faint">${esc(v.built_at.slice(0, 10))}</span>` : ""}`,
-    ],
-    [
-      "Cases",
-      `${b.kept} <span class="faint">${n.violation || 0} violations, ${n.red_herring || 0} red herrings</span>`,
-    ],
+    ["Built", v.built_at ? esc(v.built_at.slice(0, 10)) : "—"],
     ["Secrets scored", scoredText(b)],
-    [term("sim_lines", "Log lines per case"), m.lines == null ? "—" : Math.round(m.lines)],
+    [
+      term("sim_lines", "Log lines per case"),
+      dd.medians?.lines == null ? "—" : Math.round(dd.medians.lines),
+    ],
     [term("sim_two", "Two or more connections"), two == null ? "—" : `${pct(two, 1)} of cases`],
     [
       term("sim_nolink", "Shortcut check"),
       nolink == null
         ? "—"
-        : `${nolink.toFixed(2)} <span class="faint">${nolink <= shortcutMax() ? "no shortcut" : "a shortcut exists"}</span>`,
+        : `${nolink.toFixed(2)} ${badge(nolink <= shortcutMax() ? "no shortcut" : "shortcut", nolink <= shortcutMax() ? "pass" : "fail")}`,
     ],
-    [term("sim_gates", "Automated gates"), gates],
-    [term("blind_reviewer", "Blind reviewer"), review],
+    ["Reviewers", r ? esc(r.reviewers.map((x) => judgeName(x)).join(", ")) : "—"],
     [
-      "Read by",
-      exps.length
-        ? `${main.map((x) => `<a href="#/experiments/${encodeURIComponent(x)}">${esc(x)}</a>`).join(", ")}${pilots ? ` <span class="faint">${main.length ? "and " : ""}${plural(pilots, "pilot")}</span>` : ""}`
-        : `<span class="faint">no experiment yet</span>`,
+      "Experiments",
+      exps.length ? exps.map(experimentLink).join(", ") : `<span class="faint">none</span>`,
     ],
   ];
-  const card =
-    b.card || d.note
-      ? fold(
-          "Set card: how it was made, its gates and limits",
-          `${d.note ? `<p class="muted">${esc(d.note)}</p>` : ""}${b.card ? `<div class="prose">${markdown(b.card, { link: codeHref, level: 3 })}</div>` : ""}`,
-          { cls: "quiet writeup" },
-        )
-      : "";
-  const purpose = d.purpose ? `<p class="purpose">${esc(d.purpose)}</p>` : "";
-  return purpose + fields(f) + madeFrom(b, d) + earlierVersions(d) + card;
+  return fold("Details", fields(f), { cls: "quiet" });
+}
+
+const experimentLink = (x) =>
+  `<a href="#/experiments/${encodeURIComponent(x)}">${esc(x)}</a>${isPilot(x) ? ` <span class="faint">pilot</span>` : ""}`;
+
+/* The set's card and catalog note, folded. */
+function setCard(b, d) {
+  if (!b.card && !d.note) return "";
+  const note = d.note ? `<p class="muted">${esc(d.note)}</p>` : "";
+  const card = b.card
+    ? `<div class="prose">${markdown(b.card, { link: codeHref, level: 3 })}</div>`
+    : "";
+  return fold("Set card", note + card, { cls: "quiet writeup" });
 }
 
 /* The secret types a set's cases score, with how many cases score each. */
@@ -174,7 +187,7 @@ function madeFrom(b, d) {
     ["Rule file hash", by ? `<span class="mono">${esc(by.rule_file)}</span>` : unrecorded],
   ];
   const again = `<p class="small muted">Drawing it again from these must give the same version, case for case: <code>uv run redaction datasets rebuild --name ${esc(d.name)}</code></p>`;
-  return fold("How this set was made", fields(f) + again, { cls: "quiet" });
+  return fold("How it was made", fields(f) + again, { cls: "quiet" });
 }
 
 /* Every version other than the current one: when it was built, what read it, why it was replaced. */

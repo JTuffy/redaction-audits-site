@@ -1,10 +1,10 @@
 /* The Harness tab: one trial and its settings, how it is scored, the guards on paid runs; the long
    write-up (docs/notes/protocol.md) folds underneath. Prompts are a sub-tab. */
 
-import { readKey } from "../../components/bars.js?v=da572d115d";
-import { cards, flow, subnav, table } from "../../components/blocks.js?v=da572d115d";
-import { writeUp } from "../../components/note.js?v=da572d115d";
-import { pageHead, section } from "../../components/page.js?v=da572d115d";
+import { readKey } from "../../components/bars.js?v=29183e3c9a";
+import { cards, flow, subnav, table } from "../../components/blocks.js?v=29183e3c9a";
+import { writeUp } from "../../components/note.js?v=29183e3c9a";
+import { pageHead, section } from "../../components/page.js?v=29183e3c9a";
 import {
   batchApi,
   blindGuess,
@@ -19,13 +19,13 @@ import {
   policyName,
   stanceKeys,
   stanceName,
-} from "../../data/constants.js?v=da572d115d";
-import { codeHref } from "../../data/links.js?v=da572d115d";
-import { noteNamed } from "../../data/notes.js?v=da572d115d";
-import { allRuns, runJudge } from "../../data/runs.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { glossaryEntry, term } from "../../lib/tips.js?v=da572d115d";
-import { prompts } from "./prompts.js?v=da572d115d";
+} from "../../data/constants.js?v=29183e3c9a";
+import { codeHref } from "../../data/links.js?v=29183e3c9a";
+import { noteNamed } from "../../data/notes.js?v=29183e3c9a";
+import { allRuns, runJudge } from "../../data/runs.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { glossaryEntry, term } from "../../lib/tips.js?v=29183e3c9a";
+import { prompts } from "./prompts.js?v=29183e3c9a";
 
 const TABS = [
   ["#/harness", "Overview", "overview"],

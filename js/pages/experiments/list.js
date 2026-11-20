@@ -2,20 +2,20 @@
    studies with the pilots that serve it (direction.toml `group` and `serves`), then the pilots
    that serve none, earlier work and ideas, folded. */
 
-import { badge, cell, fold, num, table } from "../../components/blocks.js?v=da572d115d";
-import { questionBadge } from "../../components/question-status.js?v=da572d115d";
-import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=da572d115d";
-import { byJudge } from "../../data/constants.js?v=da572d115d";
+import { badge, cell, fold, num, table } from "../../components/blocks.js?v=29183e3c9a";
+import { questionBadge } from "../../components/question-status.js?v=29183e3c9a";
+import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=29183e3c9a";
+import { byJudge } from "../../data/constants.js?v=29183e3c9a";
 import {
   experimentHref,
   experiments,
   mainQuestions,
   subQuestions,
-} from "../../data/experiments.js?v=da572d115d";
-import { ENDED, outdated, progressOf, questionState } from "../../data/progress.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { pill } from "./progress.js?v=da572d115d";
+} from "../../data/experiments.js?v=29183e3c9a";
+import { ENDED, outdated, progressOf, questionState } from "../../data/progress.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { pill } from "./progress.js?v=29183e3c9a";
 
 /* The main questions a group of experiments bears on: its own sub-question's, and any other whose
    sub-questions rest on every experiment in the group (the policy runs answer leakage too). */

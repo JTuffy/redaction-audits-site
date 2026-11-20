@@ -2,11 +2,11 @@
    share beside them, a secret guess against the blind guess, the key to a judge's reads, and a
    progress meter. Segment widths are data, so they are the one inline style the site sets. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { NONE, pct } from "../lib/format.js?v=da572d115d";
-import { OUTCOMES } from "../lib/labels.js?v=da572d115d";
-import { dataTip } from "../lib/tips.js?v=da572d115d";
-import { legend, swatch } from "./legend.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { NONE, pct } from "../lib/format.js?v=29183e3c9a";
+import { OUTCOMES } from "../lib/labels.js?v=29183e3c9a";
+import { dataTip } from "../lib/tips.js?v=29183e3c9a";
+import { legend, swatch } from "./legend.js?v=29183e3c9a";
 
 /* Validator calls share the reads' colours: decidable is green, can't decide amber, may mislead red. */
 const COLOUR = {

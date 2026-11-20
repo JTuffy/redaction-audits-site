@@ -9,7 +9,6 @@
 :root {
   --bg: #f6f6f4; --surface: #ffffff; --sunken: #f1f1ee; --line: #e3e3de; --line-strong: #cfcfc8;
   --fg: #15171a; --muted: #585e65; --faint: #676d73; /* --faint passes 4.5:1 on every surface */
-  --banner-bg: var(--fg); --banner-fg: var(--bg); /* a main question's header */
   --accent: #1f6b5c; --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
   --pass: #2f7d4a; --fail: #b3412e; --warn: #9a6a0b;
   --up: #b3412e; --down: #2f5fc4;
@@ -37,7 +36,6 @@
   :root:not([data-theme="light"]) {
     --bg: #0f1114; --surface: #15181c; --sunken: #111317; --line: #252930; --line-strong: #343a42;
     --fg: #e8eaed; --muted: #a6adb5; --faint: #868d96;
-    --banner-bg: #262b31; --banner-fg: var(--fg);
     --accent: #7cbcaa;
     --pass: #7cc790; --fail: #f08b74; --warn: #e3b65b;
     --up: #f08b74; --down: #8fb4ff;
@@ -50,7 +48,6 @@
 :root[data-theme="dark"] {
   --bg: #0f1114; --surface: #15181c; --sunken: #111317; --line: #252930; --line-strong: #343a42;
   --fg: #e8eaed; --muted: #a6adb5; --faint: #868d96;
-  --banner-bg: #262b31; --banner-fg: var(--fg);
   --accent: #7cbcaa;
   --pass: #7cc790; --fail: #f08b74; --warn: #e3b65b;
   --up: #f08b74; --down: #8fb4ff;

@@ -4,7 +4,7 @@
    - dataTip(html): the values behind a mark or cell (chart rows, shaded cells). No underline.
    Shown after a short delay on hover or keyboard focus; tap toggles on touch; Escape hides. */
 
-import { esc } from "./dom.js?v=da572d115d";
+import { esc } from "./dom.js?v=29183e3c9a";
 
 const SHOW_AFTER_MS = 350; // how long the pointer rests on a mark before its tip shows
 const WARM_FOR_MS = 400; // after a tip hides, the next one shows at once for this long

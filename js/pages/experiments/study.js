@@ -2,17 +2,17 @@
    into them, the blind reviewer's verdicts, and, once the runs are in, the judge's reads per cell and
    the expectations scored. Everything comes from site/experiments.py. */
 
-import { readsBar } from "../../components/bars.js?v=da572d115d";
-import { badge, fold, num, table } from "../../components/blocks.js?v=da572d115d";
-import { reviewMin, viewName } from "../../data/constants.js?v=da572d115d";
-import { datasetHref, datasetOfSet } from "../../data/datasets.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { SHAPES, shapeHead } from "../../data/studies.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { NONE, pct, signed } from "../../lib/format.js?v=da572d115d";
-import { LABELS } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { withQuery } from "../../lib/view-state.js?v=da572d115d";
+import { readsBar } from "../../components/bars.js?v=29183e3c9a";
+import { badge, fold, num, table } from "../../components/blocks.js?v=29183e3c9a";
+import { reviewMin, viewName } from "../../data/constants.js?v=29183e3c9a";
+import { datasetHref, datasetOfSet } from "../../data/datasets.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { SHAPES, shapeHead } from "../../data/studies.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { NONE, pct, signed } from "../../lib/format.js?v=29183e3c9a";
+import { LABELS } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { withQuery } from "../../lib/view-state.js?v=29183e3c9a";
 
 /* What text redaction does to a cell's proof, in words: an excuse or a conviction, faked or cut. */
 function damageText(c) {

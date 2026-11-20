@@ -7,10 +7,10 @@
    This file only words them; the one cut it prints (the readable-secret guess) comes through
    `constants`. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { f2, inWords, listed, pct, share } from "../lib/format.js?v=da572d115d";
-import { attackName, byJudge, readableAt, viewName } from "./constants.js?v=da572d115d";
-import { SITE } from "./site.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { f2, inWords, listed, pct, share } from "../lib/format.js?v=29183e3c9a";
+import { attackName, byJudge, readableAt, viewName } from "./constants.js?v=29183e3c9a";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 /* The earlier protocol's records (the pooled reads), which the Findings panels word. */
 const earlier = () => SITE.results?.findings || {};

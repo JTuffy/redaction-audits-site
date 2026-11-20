@@ -1,13 +1,13 @@
 /* A run's setup, fixed before it ran: its data, advocate, policies, cases and judge setup, then the
    model each role used and the tokens each model spent. */
 
-import { fields } from "../../components/blocks.js?v=da572d115d";
-import { policyName, stanceName } from "../../data/constants.js?v=da572d115d";
-import { datasetHref, datasetOfVersion, versionOf } from "../../data/datasets.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { human, kTokens } from "../../lib/format.js?v=da572d115d";
-import { CONDITION, ROLE, ROLES } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
+import { fields } from "../../components/blocks.js?v=29183e3c9a";
+import { policyName, stanceName } from "../../data/constants.js?v=29183e3c9a";
+import { datasetHref, datasetOfVersion, versionOf } from "../../data/datasets.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { human, kTokens } from "../../lib/format.js?v=29183e3c9a";
+import { CONDITION, ROLE, ROLES } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
 
 /* A run's dataset, linked: its name, and the version it read when that isn't the current one. */
 function dataLink(c) {

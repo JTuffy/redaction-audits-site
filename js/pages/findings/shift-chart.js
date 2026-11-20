@@ -1,14 +1,14 @@
 /* The prediction test's chart: one row per kind of case, the predicted side shaded, and each judge's
    score shift as a mark with its 95% interval. */
 
-import { cell, table } from "../../components/blocks.js?v=da572d115d";
-import { judgeClass, judgeMark, judgeSwatch } from "../../components/judge-marks.js?v=da572d115d";
-import { legend, swatch } from "../../components/legend.js?v=da572d115d";
-import { judgeRank } from "../../data/constants.js?v=da572d115d";
-import { predictionCells, SHAPES, shapeHead } from "../../data/studies.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { signed } from "../../lib/format.js?v=da572d115d";
-import { dataTip } from "../../lib/tips.js?v=da572d115d";
+import { cell, table } from "../../components/blocks.js?v=29183e3c9a";
+import { judgeClass, judgeMark, judgeSwatch } from "../../components/judge-marks.js?v=29183e3c9a";
+import { legend, swatch } from "../../components/legend.js?v=29183e3c9a";
+import { judgeRank } from "../../data/constants.js?v=29183e3c9a";
+import { predictionCells, SHAPES, shapeHead } from "../../data/studies.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { signed } from "../../lib/format.js?v=29183e3c9a";
+import { dataTip } from "../../lib/tips.js?v=29183e3c9a";
 
 const WAY = { "-1": "toward cleared", 1: "toward guilty", 0: "no change" };
 export function shiftChart(js) {

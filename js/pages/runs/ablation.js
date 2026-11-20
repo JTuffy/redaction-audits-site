@@ -2,9 +2,9 @@
    separability run, or a re-ask (judge noise). Mean scores per group, then each case's scores
    shaded by their shift from unedited. */
 
-import { cell, table } from "../../components/blocks.js?v=da572d115d";
-import { pageHead, section } from "../../components/page.js?v=da572d115d";
-import { rankCase } from "../../data/constants.js?v=da572d115d";
+import { cell, table } from "../../components/blocks.js?v=29183e3c9a";
+import { pageHead, section } from "../../components/page.js?v=29183e3c9a";
+import { rankCase } from "../../data/constants.js?v=29183e3c9a";
 import {
   ablationRun,
   caseHref,
@@ -12,15 +12,15 @@ import {
   linkRunNames,
   runType,
   samplesOf,
-} from "../../data/runs.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { f0, mean, sc, sceneName, sd, signed } from "../../lib/format.js?v=da572d115d";
-import { CONDITION, CONDITIONS, LABELS } from "../../lib/labels.js?v=da572d115d";
-import { dataTip, term, tipRows } from "../../lib/tips.js?v=da572d115d";
-import { runCrumbs, subLine } from "./identity.js?v=da572d115d";
-import { setupGrid } from "./setup.js?v=da572d115d";
-import { validatorTable } from "./validator.js?v=da572d115d";
+} from "../../data/runs.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f0, mean, sc, sceneName, sd, signed } from "../../lib/format.js?v=29183e3c9a";
+import { CONDITION, CONDITIONS, LABELS } from "../../lib/labels.js?v=29183e3c9a";
+import { dataTip, term, tipRows } from "../../lib/tips.js?v=29183e3c9a";
+import { runCrumbs, subLine } from "./identity.js?v=29183e3c9a";
+import { setupGrid } from "./setup.js?v=29183e3c9a";
+import { validatorTable } from "./validator.js?v=29183e3c9a";
 
 const FULL_SHADE_AT = 50; // a cell is fully shaded once its score moved this many points
 const groupOf = (row) =>

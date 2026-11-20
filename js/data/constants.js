@@ -3,7 +3,7 @@
    gate, the readable-secret cut, the names of policies and judges, and the order of the
    validator's views and readings and of the labels. */
 
-import { SITE } from "./site.js?v=da572d115d";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 const constants = () => SITE?.constants || {};
 

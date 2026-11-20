@@ -2,7 +2,7 @@
    gets against the case's truth (right, unsure, wrong). The three-way bar shows many cases; this
    shows the reads of one. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
 
 const SCALE = 100;
 

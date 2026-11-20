@@ -2,10 +2,10 @@
    lines hidden until the reader shows them; and the marks inside a line: redaction markers, the
    details that give a secret away, and secret values. */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { human } from "../lib/format.js?v=da572d115d";
-import { term } from "../lib/tips.js?v=da572d115d";
-import { rerender, state } from "../lib/view-state.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { human } from "../lib/format.js?v=29183e3c9a";
+import { term } from "../lib/tips.js?v=29183e3c9a";
+import { rerender, state } from "../lib/view-state.js?v=29183e3c9a";
 
 const pattern = (s) => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
 

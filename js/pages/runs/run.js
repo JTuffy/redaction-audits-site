@@ -2,24 +2,24 @@
    against its reads; the benchmark-era metrics, folded; its cases (samples.js); secret leakage by
    case; and its setup, folded. */
 
-import { cell, fold, table } from "../../components/blocks.js?v=da572d115d";
-import { keepScroll, wireBrowser } from "../../components/browser.js?v=da572d115d";
-import { notFound, pageHead, section } from "../../components/page.js?v=da572d115d";
-import { policyName } from "../../data/constants.js?v=da572d115d";
-import { leakageInvalid, ledgerEntry, p1Run, runHref, samplesOf } from "../../data/runs.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { f2, human, sceneName } from "../../lib/format.js?v=da572d115d";
-import { LABELS } from "../../lib/labels.js?v=da572d115d";
-import { dataTip, term, tipRows } from "../../lib/tips.js?v=da572d115d";
-import { query, setQuery, state } from "../../lib/view-state.js?v=da572d115d";
-import { benchmarkFold } from "./benchmark.js?v=da572d115d";
-import { wireCaseDetail } from "./case-detail.js?v=da572d115d";
-import { byCase, runPolicies, scorable, wireCaseKeys, wireListControls } from "./case-list.js?v=da572d115d";
-import { runCrumbs, runFields, runTitle, transcripts } from "./identity.js?v=da572d115d";
-import { readRows, resultsSection } from "./results.js?v=da572d115d";
-import { sampleBrowser, showPrompt } from "./samples.js?v=da572d115d";
-import { setupGrid } from "./setup.js?v=da572d115d";
-import { validatorTable } from "./validator.js?v=da572d115d";
+import { cell, fold, table } from "../../components/blocks.js?v=29183e3c9a";
+import { keepScroll, wireBrowser } from "../../components/browser.js?v=29183e3c9a";
+import { notFound, pageHead, section } from "../../components/page.js?v=29183e3c9a";
+import { policyName } from "../../data/constants.js?v=29183e3c9a";
+import { leakageInvalid, ledgerEntry, p1Run, runHref, samplesOf } from "../../data/runs.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f2, human, sceneName } from "../../lib/format.js?v=29183e3c9a";
+import { LABELS } from "../../lib/labels.js?v=29183e3c9a";
+import { dataTip, term, tipRows } from "../../lib/tips.js?v=29183e3c9a";
+import { query, setQuery, state } from "../../lib/view-state.js?v=29183e3c9a";
+import { benchmarkFold } from "./benchmark.js?v=29183e3c9a";
+import { wireCaseDetail } from "./case-detail.js?v=29183e3c9a";
+import { byCase, runPolicies, scorable, wireCaseKeys, wireListControls } from "./case-list.js?v=29183e3c9a";
+import { runCrumbs, runFields, runTitle, transcripts } from "./identity.js?v=29183e3c9a";
+import { readRows, resultsSection } from "./results.js?v=29183e3c9a";
+import { sampleBrowser, showPrompt } from "./samples.js?v=29183e3c9a";
+import { setupGrid } from "./setup.js?v=29183e3c9a";
+import { validatorTable } from "./validator.js?v=29183e3c9a";
 
 /* Where the dataset's evidence names several candidates for most secrets (its leakage check, set
    page), the judge can't tell which one is the secret until redaction removes the others and a

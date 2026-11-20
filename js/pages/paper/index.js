@@ -1,13 +1,13 @@
 /* Paper: the compiled PDF, its outline and build status, refreshed while `redaction paper watch`
    rebuilds it. */
 
-import { badge } from "../../components/blocks.js?v=da572d115d";
-import { pageHead } from "../../components/page.js?v=da572d115d";
-import { staleNote } from "../../components/stale.js?v=da572d115d";
-import { countedSince } from "../../data/runs.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { onLeave } from "../../lib/view-state.js?v=da572d115d";
+import { badge } from "../../components/blocks.js?v=29183e3c9a";
+import { pageHead } from "../../components/page.js?v=29183e3c9a";
+import { staleNote } from "../../components/stale.js?v=29183e3c9a";
+import { countedSince } from "../../data/runs.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { onLeave } from "../../lib/view-state.js?v=29183e3c9a";
 
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174"; // the PDF renderer
 const PAGE_GUTTER = 32; // px the viewer's padding takes from a page's width

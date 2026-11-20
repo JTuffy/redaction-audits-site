@@ -1,10 +1,10 @@
 /* How an experiment's progress and its expectations read on its pages: the status pill, the cases
    meter, the expectation's badge. Where it stands is data/progress.js. */
 
-import { meter } from "../../components/bars.js?v=da572d115d";
-import { badge } from "../../components/blocks.js?v=da572d115d";
-import { DRAFT_EXPECTATION } from "../../data/experiments.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
+import { meter } from "../../components/bars.js?v=29183e3c9a";
+import { badge } from "../../components/blocks.js?v=29183e3c9a";
+import { DRAFT_EXPECTATION } from "../../data/experiments.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
 
 export const pill = (p) => badge(esc(p.label), p.state);
 export const progressMeter = (p) =>

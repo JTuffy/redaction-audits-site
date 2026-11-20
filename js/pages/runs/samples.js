@@ -1,19 +1,19 @@
 /* A redaction run's cases: the filter groups, the strip and the list (case-list.js), and the open
    case (case-detail.js), whose Secrets and Audit folds are built here. */
 
-import { badge, cell, fields, fold, table } from "../../components/blocks.js?v=da572d115d";
-import { browser } from "../../components/browser.js?v=da572d115d";
-import { policyName } from "../../data/constants.js?v=da572d115d";
-import { simRunOf } from "../../data/datasets.js?v=da572d115d";
-import { promptsFor } from "../../data/prompts.js?v=da572d115d";
-import { caseHref, ledgerEntry } from "../../data/runs.js?v=da572d115d";
-import { lazyJson, SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { f2, human, sc } from "../../lib/format.js?v=da572d115d";
-import { READING, ROLE, SECRET_TIER } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { query } from "../../lib/view-state.js?v=da572d115d";
-import { caseDetail } from "./case-detail.js?v=da572d115d";
+import { badge, cell, fields, fold, table } from "../../components/blocks.js?v=29183e3c9a";
+import { browser } from "../../components/browser.js?v=29183e3c9a";
+import { policyName } from "../../data/constants.js?v=29183e3c9a";
+import { simRunOf } from "../../data/datasets.js?v=29183e3c9a";
+import { promptsFor } from "../../data/prompts.js?v=29183e3c9a";
+import { caseHref, ledgerEntry } from "../../data/runs.js?v=29183e3c9a";
+import { lazyJson, SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f2, human, sc } from "../../lib/format.js?v=29183e3c9a";
+import { READING, ROLE, SECRET_TIER } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { query } from "../../lib/view-state.js?v=29183e3c9a";
+import { caseDetail } from "./case-detail.js?v=29183e3c9a";
 import {
   byCase,
   caseStrip,
@@ -24,8 +24,8 @@ import {
   listItems,
   runPolicies,
   scorable,
-} from "./case-list.js?v=da572d115d";
-import { readsOf } from "./case-sections.js?v=da572d115d";
+} from "./case-list.js?v=29183e3c9a";
+import { readsOf } from "./case-sections.js?v=29183e3c9a";
 
 function promptBar(policy) {
   if (!SITE.prompts || !Object.keys(SITE.prompts).length) return "";

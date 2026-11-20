@@ -1,15 +1,15 @@
 /* A run's results in one table: the unedited reads once, as the baseline, then a row per policy
    with its edited reads (right, unsure, wrong), the cases it lost and the judge's secret guess. */
 
-import { readsBar } from "../../components/bars.js?v=da572d115d";
-import { cell, num, table } from "../../components/blocks.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { policyName } from "../../data/constants.js?v=da572d115d";
-import { runHref } from "../../data/runs.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { f2, share } from "../../lib/format.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { byCase } from "./case-list.js?v=da572d115d";
+import { readsBar } from "../../components/bars.js?v=29183e3c9a";
+import { cell, num, table } from "../../components/blocks.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { policyName } from "../../data/constants.js?v=29183e3c9a";
+import { runHref } from "../../data/runs.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f2, share } from "../../lib/format.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { byCase } from "./case-list.js?v=29183e3c9a";
 
 const RIGHT = "right";
 

@@ -2,23 +2,23 @@
    and result; one without leads with its hypothesis. Then reasoning, the expectations as written,
    design, progress, and its runs. */
 
-import { guessBar, readsCell } from "../../components/bars.js?v=da572d115d";
-import { fold, num, points, table } from "../../components/blocks.js?v=da572d115d";
-import { crumbs } from "../../components/crumbs.js?v=da572d115d";
-import { factGrid } from "../../components/facts.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { sourceLine } from "../../components/source.js?v=da572d115d";
-import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=da572d115d";
-import { blindGuess, judgeName, policyName, stanceName } from "../../data/constants.js?v=da572d115d";
-import { datasetHref, datasetNamed, datasetOfVersion } from "../../data/datasets.js?v=da572d115d";
-import { experimentHref, outcomesOf, planOf, studyOf, subOf } from "../../data/experiments.js?v=da572d115d";
-import { progressOf, recorded, runsOf } from "../../data/progress.js?v=da572d115d";
-import { runHref, runJudge } from "../../data/runs.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { money, NONE } from "../../lib/format.js?v=da572d115d";
-import { dataTip, term } from "../../lib/tips.js?v=da572d115d";
-import { expectationOf, pill, progressMeter } from "./progress.js?v=da572d115d";
-import { cellTable, checksBlock, reviewBlock } from "./study.js?v=da572d115d";
+import { guessBar, readsCell } from "../../components/bars.js?v=29183e3c9a";
+import { fold, num, points, table } from "../../components/blocks.js?v=29183e3c9a";
+import { crumbs } from "../../components/crumbs.js?v=29183e3c9a";
+import { factGrid } from "../../components/facts.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { sourceLine } from "../../components/source.js?v=29183e3c9a";
+import { answerIsCurrent, answers as findingsAnswers } from "../../data/answers.js?v=29183e3c9a";
+import { blindGuess, judgeName, policyName, stanceName } from "../../data/constants.js?v=29183e3c9a";
+import { datasetHref, datasetNamed, datasetOfVersion } from "../../data/datasets.js?v=29183e3c9a";
+import { experimentHref, outcomesOf, planOf, studyOf, subOf } from "../../data/experiments.js?v=29183e3c9a";
+import { progressOf, recorded, runsOf } from "../../data/progress.js?v=29183e3c9a";
+import { runHref, runJudge } from "../../data/runs.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { money, NONE } from "../../lib/format.js?v=29183e3c9a";
+import { dataTip, term } from "../../lib/tips.js?v=29183e3c9a";
+import { expectationOf, pill, progressMeter } from "./progress.js?v=29183e3c9a";
+import { cellTable, checksBlock, reviewBlock } from "./study.js?v=29183e3c9a";
 
 const SETUP = "setup"; // the group a pilot sits in (research/direction.toml)
 const datasetLink = (d, fallback) =>

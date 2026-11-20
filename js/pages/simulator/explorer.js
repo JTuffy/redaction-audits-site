@@ -4,24 +4,24 @@
    fact; a case shows its chain under the chosen policy and, with a run chosen, what the judge
    scored and why. Sentences and states come from Python; the URL holds the view. */
 
-import { callItems, decidableShare, splitBar } from "../../components/bars.js?v=da572d115d";
-import { badge, cell, choice, fields, fold, labelBadge, table } from "../../components/blocks.js?v=da572d115d";
-import { browser, keepScroll, wireBrowser } from "../../components/browser.js?v=da572d115d";
-import { readReasons } from "../../components/judge-reasons.js?v=da572d115d";
-import { legend } from "../../components/legend.js?v=da572d115d";
-import { logLines, markers, markLine, wireLogs } from "../../components/logs.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { clearedAt, flaggedAt, readings, validatorViews, viewName } from "../../data/constants.js?v=da572d115d";
-import { setHref } from "../../data/datasets.js?v=da572d115d";
-import { experimentHref, isPilot } from "../../data/experiments.js?v=da572d115d";
-import { ledgerEntry, runJudge } from "../../data/runs.js?v=da572d115d";
-import { lazyJson, SITE } from "../../data/site.js?v=da572d115d";
-import { wordDiff } from "../../lib/diff.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { f0, human, pct } from "../../lib/format.js?v=da572d115d";
-import { LABELS, LINK_STATE, READING, tone } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
-import { onLeave, query, rerender } from "../../lib/view-state.js?v=da572d115d";
+import { callItems, decidableShare, splitBar } from "../../components/bars.js?v=29183e3c9a";
+import { badge, cell, choice, fields, fold, labelBadge, table } from "../../components/blocks.js?v=29183e3c9a";
+import { browser, keepScroll, wireBrowser } from "../../components/browser.js?v=29183e3c9a";
+import { readReasons } from "../../components/judge-reasons.js?v=29183e3c9a";
+import { legend } from "../../components/legend.js?v=29183e3c9a";
+import { logLines, markers, markLine, wireLogs } from "../../components/logs.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { clearedAt, flaggedAt, readings, validatorViews, viewName } from "../../data/constants.js?v=29183e3c9a";
+import { setHref } from "../../data/datasets.js?v=29183e3c9a";
+import { experimentHref, isPilot } from "../../data/experiments.js?v=29183e3c9a";
+import { ledgerEntry, runJudge } from "../../data/runs.js?v=29183e3c9a";
+import { lazyJson, SITE } from "../../data/site.js?v=29183e3c9a";
+import { wordDiff } from "../../lib/diff.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { f0, human, pct } from "../../lib/format.js?v=29183e3c9a";
+import { LABELS, LINK_STATE, READING, tone } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
+import { onLeave, query, rerender } from "../../lib/view-state.js?v=29183e3c9a";
 
 /* ---------- the view in the URL, and keeping the reader's place ---------- */
 

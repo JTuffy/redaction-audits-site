@@ -1,14 +1,14 @@
 /* The validator against a run: its call on each case of a simulated set the run read, and how often
    the run's judge read those cases wrong. */
 
-import { cell, table } from "../../components/blocks.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { readings, validatorViews, viewName } from "../../data/constants.js?v=da572d115d";
-import { setHref, simRunOf } from "../../data/datasets.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { pct, share } from "../../lib/format.js?v=da572d115d";
-import { READING } from "../../lib/labels.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
+import { cell, table } from "../../components/blocks.js?v=29183e3c9a";
+import { section } from "../../components/page.js?v=29183e3c9a";
+import { readings, validatorViews, viewName } from "../../data/constants.js?v=29183e3c9a";
+import { setHref, simRunOf } from "../../data/datasets.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { pct, share } from "../../lib/format.js?v=29183e3c9a";
+import { READING } from "../../lib/labels.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
 
 export function validatorTable(name) {
   const hit = simRunOf(name);

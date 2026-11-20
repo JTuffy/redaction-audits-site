@@ -3,13 +3,13 @@
    Each judge shows once per cell, at its best standing: a result under the protocol in use, else
    a pilot, else a result under an earlier protocol. */
 
-import { table } from "../../components/blocks.js?v=da572d115d";
-import { pageHead, section } from "../../components/page.js?v=da572d115d";
-import { judgeName, policyKeys, policyName, stanceName } from "../../data/constants.js?v=da572d115d";
-import { datasetHref, datasets } from "../../data/datasets.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { term } from "../../lib/tips.js?v=da572d115d";
+import { table } from "../../components/blocks.js?v=29183e3c9a";
+import { pageHead, section } from "../../components/page.js?v=29183e3c9a";
+import { judgeName, policyKeys, policyName, stanceName } from "../../data/constants.js?v=29183e3c9a";
+import { datasetHref, datasets } from "../../data/datasets.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { term } from "../../lib/tips.js?v=29183e3c9a";
 
 /* A judge's standings in a cell, best first: the field that holds each, its chip class, its name. */
 const STANDINGS = [

@@ -1,25 +1,25 @@
 /* The page's entry module: the router, old-link redirects and boot. Fetches data/site.json, then
    routes. Each tab's pages live in pages/<tab>/. */
 
-import { subnav } from "./components/blocks.js?v=da572d115d";
-import { wirePalette } from "./components/palette.js?v=da572d115d";
-import { searchEntries } from "./data/search.js?v=da572d115d";
-import { SITE, setSite } from "./data/site.js?v=da572d115d";
-import { $, esc } from "./lib/dom.js?v=da572d115d";
-import { wireTheme } from "./lib/theme.js?v=da572d115d";
-import { setGlossary } from "./lib/tips.js?v=da572d115d";
-import { leavePage, setRouter } from "./lib/view-state.js?v=da572d115d";
-import { pageCoverage } from "./pages/experiments/coverage.js?v=da572d115d";
-import { pageExperiments } from "./pages/experiments/index.js?v=da572d115d";
-import { pageRuns } from "./pages/experiments/run-log.js?v=da572d115d";
-import { pageFindings } from "./pages/findings/index.js?v=da572d115d";
-import { pageHarness } from "./pages/harness/index.js?v=da572d115d";
-import { pageNotes } from "./pages/notes/index.js?v=da572d115d";
-import { pageOverview } from "./pages/overview/index.js?v=da572d115d";
-import { pagePaper } from "./pages/paper/index.js?v=da572d115d";
-import { pageAblation } from "./pages/runs/ablation.js?v=da572d115d";
-import { pageRun } from "./pages/runs/run.js?v=da572d115d";
-import { pageSimulator } from "./pages/simulator/index.js?v=da572d115d";
+import { subnav } from "./components/blocks.js?v=29183e3c9a";
+import { wirePalette } from "./components/palette.js?v=29183e3c9a";
+import { searchEntries } from "./data/search.js?v=29183e3c9a";
+import { SITE, setSite } from "./data/site.js?v=29183e3c9a";
+import { $, esc } from "./lib/dom.js?v=29183e3c9a";
+import { wireTheme } from "./lib/theme.js?v=29183e3c9a";
+import { setGlossary } from "./lib/tips.js?v=29183e3c9a";
+import { leavePage, setRouter } from "./lib/view-state.js?v=29183e3c9a";
+import { pageCoverage } from "./pages/experiments/coverage.js?v=29183e3c9a";
+import { pageExperiments } from "./pages/experiments/index.js?v=29183e3c9a";
+import { pageRuns } from "./pages/experiments/run-log.js?v=29183e3c9a";
+import { pageFindings } from "./pages/findings/index.js?v=29183e3c9a";
+import { pageHarness } from "./pages/harness/index.js?v=29183e3c9a";
+import { pageNotes } from "./pages/notes/index.js?v=29183e3c9a";
+import { pageOverview } from "./pages/overview/index.js?v=29183e3c9a";
+import { pagePaper } from "./pages/paper/index.js?v=29183e3c9a";
+import { pageAblation } from "./pages/runs/ablation.js?v=29183e3c9a";
+import { pageRun } from "./pages/runs/run.js?v=29183e3c9a";
+import { pageSimulator } from "./pages/simulator/index.js?v=29183e3c9a";
 
 /* ---------- Old links ----------
    Old path -> new path. A key ending in /* also matches everything under it, and the rest of the

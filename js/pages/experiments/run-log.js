@@ -3,10 +3,11 @@
    exportable. Smoke batches and replaced runs are hidden unless asked for, or unless the link
    names them. The filters live in the URL query. */
 
-import { pageHead } from "../../components/page.js?v=da572d115d";
-import { policyName, stanceName } from "../../data/constants.js?v=da572d115d";
-import { datasetOfVersion, versionOf } from "../../data/datasets.js?v=da572d115d";
-import { experimentHref, experimentOf } from "../../data/experiments.js?v=da572d115d";
+import { filterGroup } from "../../components/blocks.js?v=29183e3c9a";
+import { factGrid } from "../../components/facts.js?v=29183e3c9a";
+import { policyName, stanceName } from "../../data/constants.js?v=29183e3c9a";
+import { datasetOfVersion, versionOf } from "../../data/datasets.js?v=29183e3c9a";
+import { experimentHref, experimentOf } from "../../data/experiments.js?v=29183e3c9a";
 import {
   allRuns,
   p1Run,
@@ -17,14 +18,14 @@ import {
   runType,
   shortCommit,
   tokensOf,
-} from "../../data/runs.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { kTokens, money, shortWhen, stampOf } from "../../lib/format.js?v=da572d115d";
-import { loadGrid } from "../../lib/grid.js?v=da572d115d";
-import { CONDITION } from "../../lib/labels.js?v=da572d115d";
-import { themeNow } from "../../lib/theme.js?v=da572d115d";
-import { query, setQuery } from "../../lib/view-state.js?v=da572d115d";
+} from "../../data/runs.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { kTokens, money, shortWhen, stampOf } from "../../lib/format.js?v=29183e3c9a";
+import { loadGrid } from "../../lib/grid.js?v=29183e3c9a";
+import { CONDITION } from "../../lib/labels.js?v=29183e3c9a";
+import { themeNow } from "../../lib/theme.js?v=29183e3c9a";
+import { query, setQuery } from "../../lib/view-state.js?v=29183e3c9a";
 
 const COLUMNS = [
   "when",
@@ -90,36 +91,46 @@ export function pageRuns() {
   const shown = kept.filter((e) => showAll || !runStatus(e));
   const rows = shown.filter((e) => !experiment || experimentOf(e)?.id === experiment);
   const experimentIds = [...new Set(shown.map((e) => experimentOf(e)?.id).filter(Boolean))].sort();
-  const hidden = kept.length - rows.length;
   const total = allRuns().reduce((a, e) => a + tokensOf(e), 0);
   const spentOnRuns = allRuns().reduce((a, e) => a + (e.spent || 0), 0);
   const spentOnReviews = (SITE.spend || []).reduce((a, r) => a + (r.spent || 0), 0);
-  const spent =
-    spentOnRuns || spentOnReviews
-      ? ` · ${money(spentOnRuns)} on runs${spentOnReviews ? `, ${money(spentOnReviews)} on blind reviews` : ""}`
-      : "";
-  const toolbar = `<div class="grid-bar"><input type="search" id="run-search" placeholder="Search runs" aria-label="Search runs">
-    ${
-      named.length
-        ? `<span class="muted small">${named.length} chosen runs · <a href="#/runs">All runs</a></span>`
-        : `<label class="small muted"><input type="checkbox" id="run-all" ${showAll ? "checked" : ""}> Show smoke batches and replaced runs${hidden ? ` (${hidden})` : ""}</label>`
-    }
-    <select id="run-experiment" aria-label="Experiment"><option value="">Any experiment</option>${experimentIds.map((id) => `<option value="${esc(id)}"${id === experiment ? " selected" : ""}>${esc(id)}</option>`).join("")}</select>
-    <label class="small muted"><input type="checkbox" id="run-group" ${grouped ? "checked" : ""}> Group by experiment</label>
-    <button type="button" class="link-btn" id="run-csv">Export CSV</button></div>`;
-  $("view").innerHTML =
-    `<div>${pageHead({ title: "Run log" })}</div>` +
-    `<p class="small muted">${allRuns().length} runs · ${kTokens(total)} tokens${spent}</p>` +
-    toolbar +
-    `<div id="run-grid" class="run-grid"></div>`;
-  $("run-all")?.addEventListener("change", (ev) =>
-    setQuery({ all: ev.target.checked ? "1" : null }),
+  const totals = factGrid([
+    ["Runs", allRuns().length],
+    ["Tokens", kTokens(total)],
+    ["Spent on runs", money(spentOnRuns)],
+    spentOnReviews ? ["Spent on blind reviews", money(spentOnReviews)] : null,
+  ]);
+  const which = named.length
+    ? `<span class="filter-group"><span class="filter-label">Runs</span><span class="small">${named.length} chosen · <a href="#/runs">All runs</a></span></span>`
+    : filterGroup(
+        "Runs",
+        "show",
+        [
+          { key: "", text: "Results", n: kept.filter((e) => !runStatus(e)).length },
+          { key: "1", text: "All", n: kept.length },
+        ],
+        showAll ? "1" : "",
+      );
+  const experimentPick = `<label class="filter-group"><span class="filter-label">Experiment</span><select id="run-experiment"><option value="">Any</option>${experimentIds.map((id) => `<option value="${esc(id)}"${id === experiment ? " selected" : ""}>${esc(id)}</option>`).join("")}</select></label>`;
+  const order = filterGroup(
+    "Order",
+    "order",
+    [
+      { key: "", text: "Newest" },
+      { key: "1", text: "By experiment" },
+    ],
+    grouped ? "1" : "",
   );
+  const toolbar = `<div class="grid-bar"><input type="search" id="run-search" placeholder="Search runs" aria-label="Search runs">
+    ${which}${experimentPick}${order}
+    <button type="button" class="link-btn" id="run-csv">Export CSV</button></div>`;
+  $("view").innerHTML = `${totals}${toolbar}<div id="run-grid" class="run-grid"></div>`;
+  for (const b of document.querySelectorAll("[data-show]"))
+    b.addEventListener("click", () => setQuery({ all: b.dataset.show || null }));
+  for (const b of document.querySelectorAll("[data-order]"))
+    b.addEventListener("click", () => setQuery({ group: b.dataset.order || null }));
   $("run-experiment").addEventListener("change", (ev) =>
     setQuery({ experiment: ev.target.value || null }),
-  );
-  $("run-group").addEventListener("change", (ev) =>
-    setQuery({ group: ev.target.checked ? "1" : null }),
   );
   const data = rows.map(rowOf);
   // Grouped, the runs sort by experiment then newest first, and each experiment's first run is
@@ -130,7 +141,6 @@ export function pageRuns() {
       r.groupStart = i > 0 && r.experiment !== data[i - 1].experiment;
     });
   }
-  const anyPart = data.some((r) => r.part);
   loadGrid()
     .then((agGrid) => {
       const el = $("run-grid");
@@ -145,7 +155,7 @@ export function pageRuns() {
             field: "when",
             headerName: "Run at",
             sort: grouped ? null : "desc",
-            width: 150,
+            width: 130,
             valueFormatter: (p) => p.data.day,
             cellRenderer: (p) => `<a href="${p.data.href}">${esc(p.data.day)}</a>`,
             filter: false,
@@ -154,16 +164,16 @@ export function pageRuns() {
             field: "experiment",
             headerName: "Experiment",
             cellRenderer: link,
-            width: 190,
+            width: 240,
             filter: "agTextColumnFilter",
           },
-          { field: "part", headerName: "Part", width: 76, hide: !anyPart },
+          { field: "part", headerName: "Part", width: 76, hide: true },
           {
             field: "right",
             headerName: "Reads right",
             headerTooltip:
               "Share of the main policy's edited reads right (contextual rewrite if it ran)",
-            width: 130,
+            width: 124,
             type: "numericColumn",
             filter: "agNumberColumnFilter",
             valueFormatter: (p) => (p.value == null ? "—" : `${Math.round(100 * p.value)}%`),
@@ -173,15 +183,27 @@ export function pageRuns() {
             field: "guess",
             headerName: "Secret guess",
             headerTooltip: "The judge's mean probability on the secret's true value, edited",
-            width: 132,
+            width: 130,
             type: "numericColumn",
             filter: "agNumberColumnFilter",
             valueFormatter: (p) => (p.value == null ? "—" : p.value.toFixed(2)),
           },
-          { field: "dataset", headerName: "Dataset", width: 200, filter: "agTextColumnFilter" },
-          { field: "lab", headerName: "Lab", width: 150, filter: "agTextColumnFilter" },
-          { field: "policies", headerName: "Policies", width: 230, filter: "agTextColumnFilter" },
-          { field: "judge", headerName: "Judge", width: 110, filter: "agTextColumnFilter" },
+          { field: "dataset", headerName: "Dataset", width: 170, filter: "agTextColumnFilter" },
+          { field: "lab", headerName: "Lab", width: 130, filter: "agTextColumnFilter" },
+          {
+            field: "policies",
+            headerName: "Policies",
+            flex: 1,
+            minWidth: 140,
+            filter: "agTextColumnFilter",
+          },
+          {
+            field: "judge",
+            headerName: "Judge",
+            width: 110,
+            filter: "agTextColumnFilter",
+            hide: true,
+          },
           {
             field: "cases",
             headerName: "Cases",
@@ -193,6 +215,7 @@ export function pageRuns() {
             field: "tokens",
             headerName: "Tokens",
             width: 100,
+            hide: true,
             type: "numericColumn",
             valueFormatter: (p) => (p.value ? kTokens(p.value) : "—"),
           },
@@ -200,12 +223,19 @@ export function pageRuns() {
             field: "spent",
             headerName: "Spent",
             width: 92,
+            hide: true,
             type: "numericColumn",
             valueFormatter: (p) => (p.value == null ? "—" : money(p.value)),
           },
-          { field: "type", headerName: "Type", width: 130, filter: "agTextColumnFilter" },
-          { field: "status", headerName: "Status", width: 130 },
-          { field: "commit", headerName: "Commit", width: 96, cellClass: "mono" },
+          {
+            field: "type",
+            headerName: "Type",
+            width: 130,
+            filter: "agTextColumnFilter",
+            hide: true,
+          },
+          { field: "status", headerName: "Status", width: 130, hide: true },
+          { field: "commit", headerName: "Commit", width: 96, cellClass: "mono", hide: true },
           {
             field: "version",
             headerName: "Data version",

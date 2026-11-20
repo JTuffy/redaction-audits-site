@@ -8,23 +8,24 @@
 
 .overview-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .overview-col { display: grid; gap: 10px; }
-section > header.overview-main { display: flex; gap: 12px; align-items: center; flex-wrap: nowrap; justify-content: flex-start;
-  margin: 0; padding: 14px 16px; border: 0; border-radius: var(--radius-lg); background: var(--banner-bg); color: var(--banner-fg); }
+section > header.overview-main { display: flex; gap: 10px; align-items: center; flex-wrap: nowrap; justify-content: flex-start;
+  margin: 0; padding: 0; border: 0; }
 .overview-main > div { text-align: left; }
 .overview-main h3 { margin: 0; font-size: var(--fs-lead); }
-.overview-main p { margin: 2px 0 0; font-size: var(--fs-table); opacity: 0.8; }
+.overview-main p { margin: 2px 0 0; font-size: var(--fs-table); color: var(--muted); }
 .overview-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
-  font-weight: 600; font-size: var(--fs-small); background: var(--banner-fg); color: var(--banner-bg); }
+  font-weight: 600; font-size: var(--fs-small); background: var(--fg); color: var(--bg); }
 
 /* A sub-question card: its question, status and answer's lead; the evidence folds open. */
-.question-list { display: grid; gap: 8px; padding-left: 14px; border-left: 2px solid var(--line); margin-left: 12px; }
-.fold.question { margin: 0; }
-.fold.question > summary { padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
+.question-list { display: grid; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.fold.question { margin: 0; border: 0; border-radius: 0; }
+.fold.question + .fold.question { border-top: 1px solid var(--line); }
+.fold.question > summary { padding: 8px 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px;
   align-items: baseline; }
-.fold.question > summary:hover { background: var(--sunken); border-radius: var(--radius-lg); }
+.fold.question > summary:hover { background: var(--sunken); }
 .fold.question > summary .badge { justify-self: end; }
 .fold.question > .fold-body { padding: 0; }
-.question-side { border-style: dashed; }
+.question-side .question-ask { font-weight: 500; }
 .question-ask { font-weight: 600; font-size: var(--fs-item); color: var(--fg); }
 .question-lead { grid-column: 1 / -1; color: var(--muted); font-size: var(--fs-table); }
 .question-body { gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }

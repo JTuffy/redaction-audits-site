@@ -2,7 +2,6 @@
    Each returns an HTML string; callers escape their own text unless noted.
 
    fields     labelled fields in a grid (a run's identity, a set's details)
-   stats      big-number boxes with a label and a note
    cards      small titled cards in a grid
    flow       numbered steps in a row
    fold       a collapsible block: boxed by default, `quiet` for a plain line
@@ -13,17 +12,14 @@
    choice     a row of selectable cards (policy variations, judges)
    segments   a segmented control: one pressed button among a few */
 
-import { esc } from "../lib/dom.js?v=da572d115d";
-import { LABELS, tone } from "../lib/labels.js?v=da572d115d";
+import { esc } from "../lib/dom.js?v=29183e3c9a";
+import { LABELS, tone } from "../lib/labels.js?v=29183e3c9a";
 
 export const fields = (items, cls = "") =>
   `<dl class="fields${cls ? ` ${cls}` : ""}">${items
     .filter(Boolean)
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
     .join("")}</dl>`;
-
-export const stats = (items) =>
-  `<dl class="stats">${items.map(([k, v, note]) => `<div><dt>${k}</dt><dd>${v}${note ? `<span>${note}</span>` : ""}</dd></div>`).join("")}</dl>`;
 
 export const cards = (items) =>
   `<div class="cards">${items.map(([h, b, extra]) => `<div class="card"><h3>${h}</h3><p>${b}</p>${extra || ""}</div>`).join("")}</div>`;

@@ -1,7 +1,7 @@
 /* The prompt templates (harness/roles/prompts, sent as SITE.prompts), by the role each is written
    for, read from its name. */
 
-import { SITE } from "./site.js?v=da572d115d";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 /* Role -> the templates written for it, in display order (domain/roles names the roles). */
 const OWNS = [

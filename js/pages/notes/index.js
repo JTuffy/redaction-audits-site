@@ -2,14 +2,14 @@
    page on its own, with its sections beside it. The long write-ups other pages fold under them
    (Validator: pipeline.md; Harness: protocol.md) stay off the index. */
 
-import { noteArticle } from "../../components/note.js?v=da572d115d";
-import { pageHead } from "../../components/page.js?v=da572d115d";
-import { staleNote } from "../../components/stale.js?v=da572d115d";
-import { codeHref } from "../../data/links.js?v=da572d115d";
-import { notePages } from "../../data/notes.js?v=da572d115d";
-import { countedSince } from "../../data/runs.js?v=da572d115d";
-import { $, esc } from "../../lib/dom.js?v=da572d115d";
-import { glossary } from "./glossary.js?v=da572d115d";
+import { noteArticle } from "../../components/note.js?v=29183e3c9a";
+import { pageHead } from "../../components/page.js?v=29183e3c9a";
+import { staleNote } from "../../components/stale.js?v=29183e3c9a";
+import { codeHref } from "../../data/links.js?v=29183e3c9a";
+import { notePages } from "../../data/notes.js?v=29183e3c9a";
+import { countedSince } from "../../data/runs.js?v=29183e3c9a";
+import { $, esc } from "../../lib/dom.js?v=29183e3c9a";
+import { glossary } from "./glossary.js?v=29183e3c9a";
 
 /* Notes another page shows; the index leaves them out. */
 const SHOWN_ELSEWHERE = new Set(["protocol", "pipeline"]);

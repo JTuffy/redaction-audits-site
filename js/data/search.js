@@ -1,11 +1,11 @@
 /* Everything the search palette can jump to: the site's pages, each Findings answer, and every
    experiment, dataset, recorded run and note. */
 
-import { datasetHref, datasets } from "./datasets.js?v=da572d115d";
-import { experimentHref, experiments, subQuestions } from "./experiments.js?v=da572d115d";
-import { notePages } from "./notes.js?v=da572d115d";
-import { runHref, runJudge } from "./runs.js?v=da572d115d";
-import { SITE } from "./site.js?v=da572d115d";
+import { datasetHref, datasets } from "./datasets.js?v=29183e3c9a";
+import { experimentHref, experiments, subQuestions } from "./experiments.js?v=29183e3c9a";
+import { notePages } from "./notes.js?v=29183e3c9a";
+import { runHref, runJudge } from "./runs.js?v=29183e3c9a";
+import { SITE } from "./site.js?v=29183e3c9a";
 
 // The sidebar's pages (index.html), in its order, and the pages within them search should reach.
 const PAGES = [

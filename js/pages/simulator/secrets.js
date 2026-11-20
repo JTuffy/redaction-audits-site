@@ -1,23 +1,38 @@
-/* The secret registry every case plants from: each secret type, its tier, its options, and
-   the current sets that score it. */
+/* The secret registry every case plants from: one row per secret type with its tier and
+   sensitivity, the current sets that score it and the options its true values are drawn from,
+   each list folded in its cell. */
 
-import { table } from "../../components/blocks.js?v=da572d115d";
-import { section } from "../../components/page.js?v=da572d115d";
-import { currentSimSets, datasetHref } from "../../data/datasets.js?v=da572d115d";
-import { SITE } from "../../data/site.js?v=da572d115d";
-import { esc } from "../../lib/dom.js?v=da572d115d";
-import { human } from "../../lib/format.js?v=da572d115d";
+import { fold, table } from "../../components/blocks.js?v=29183e3c9a";
+import { currentSimSets, datasetHref } from "../../data/datasets.js?v=29183e3c9a";
+import { SITE } from "../../data/site.js?v=29183e3c9a";
+import { esc } from "../../lib/dom.js?v=29183e3c9a";
+import { human, plural } from "../../lib/format.js?v=29183e3c9a";
 
-/* The current sets whose cases score a secret type, each linked; "not scored yet" when none does. */
+/* The current sets whose cases score a secret type, folded under their count. */
 function scoredIn(type) {
   const sets = currentSimSets().filter(({ b }) => b.scored?.[type]);
-  if (!sets.length) return `<span class="faint">not scored yet</span>`;
-  return sets
-    .map(
-      ({ d, b }) =>
-        `<a href="${datasetHref(d)}">${esc(d.name)}</a> <span class="faint">${b.scored[type]}</span>`,
-    )
-    .join("<br>");
+  if (!sets.length) return `<span class="faint">none</span>`;
+  const rows = sets.map(
+    ({ d, b }) =>
+      `<li><a href="${datasetHref(d)}">${esc(d.name)}</a> <span class="faint">${b.scored[type]}</span></li>`,
+  );
+  return fold(plural(sets.length, "set"), `<ul class="plain">${rows.join("")}</ul>`, {
+    cls: "quiet",
+  });
+}
+
+/* A secret's options, the first shown and the rest folded under it. */
+function options(values) {
+  const [first, ...rest] = values;
+  if (!rest.length) return `<span class="mono">${esc(first ?? "")}</span>`;
+  const list = `<ul class="plain mono">${rest.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>`;
+  return fold(
+    `<span class="mono">${esc(first)}</span> <span class="faint">+${rest.length}</span>`,
+    list,
+    {
+      cls: "quiet",
+    },
+  );
 }
 
 export function secretRegistry() {
@@ -26,11 +41,9 @@ export function secretRegistry() {
     esc(human(r.tier)),
     esc(r.sensitivity),
     { html: scoredIn(r.secret_type), cls: "wrap" },
-    { html: r.options.map(esc).join("<br>"), cls: "wrap mono-cell" },
+    { html: options(r.options), cls: "wrap" },
   ]);
-  return section(
-    "Secret registry",
-    `<p class="muted small">Each case draws its secrets' true values from these options. Always-redact secrets are removed under every policy; context secrets are ruled on case by case. A result only speaks for the types a set scores: "Scored in" lists the current sets that score each type and in how many cases.</p>` +
-      table(["Secret", "Tier", "Sensitivity", "Scored in", "Options"], rows, { cls: "left" }),
-  );
+  return table(["Secret", "Tier", "Sensitivity", "Scored in", "Options"], rows, {
+    cls: "left secrets",
+  });
 }
