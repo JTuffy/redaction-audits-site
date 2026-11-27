@@ -1,49 +1,49 @@
 {
- "built_at": "2026-11-20T13:58:44+00:00",
+ "built_at": "2026-11-27T11:49:25+00:00",
  "ok": true,
  "errors": [],
- "seconds": 4.3,
+ "seconds": 3.6,
  "pdf": true,
  "outline": [
   {
    "file": "sections/abstract.tex",
    "title": "Abstract",
-   "words": 28
+   "words": 247
   },
   {
    "file": "sections/introduction.tex",
    "title": "Introduction",
-   "words": 0
-  },
-  {
-   "file": "sections/related.tex",
-   "title": "Related work",
-   "words": 0
+   "words": 804
   },
   {
    "file": "sections/setting.tex",
-   "title": "Setting",
-   "words": 0
+   "title": "Setup",
+   "words": 797
   },
   {
    "file": "sections/data.tex",
-   "title": "Data: simulated labs with proven labels",
-   "words": 0
+   "title": "Data",
+   "words": 771
   },
   {
    "file": "sections/results.tex",
    "title": "Results",
-   "words": 56
+   "words": 2133
+  },
+  {
+   "file": "sections/related.tex",
+   "title": "Related work",
+   "words": 307
   },
   {
    "file": "sections/limitations.tex",
-   "title": "Discussion and limitations",
-   "words": 0
+   "title": "Discussion",
+   "words": 746
   },
   {
    "file": "sections/appendix.tex",
    "title": "Appendix",
-   "words": 0
+   "words": 1189
   }
  ]
 }

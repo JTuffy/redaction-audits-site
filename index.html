@@ -16,35 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/base.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/blocks.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/table.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/fold.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/stale.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/tabs.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/crumbs.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/badge.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/bars.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/source.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/tips.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/logs.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/browser.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/legend.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/judge-marks.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/tradeoff.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/prose.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/note.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/components/palette.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/overview.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/simulator.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/harness.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/experiments.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/runs.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/findings.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/notes.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/paper.css?v=29183e3c9a">
-  <link rel="stylesheet" href="css/pages/archive.css?v=29183e3c9a">
+  <script type="module" crossorigin src="./assets/index-DJvB2WZe.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BUfmBNpK.css">
 </head>
 <body>
   <header class="top">
@@ -54,10 +27,16 @@
       <nav class="nav" aria-label="Sections">
         <a href="#/" data-nav="overview">Overview</a>
         <a href="#/findings" data-nav="results">Results</a>
-        <a href="#/experiments" data-nav="experiments">Experiments</a>
-        <a href="#/simulator/sets" data-nav="data">Data</a>
+        <a href="#/cases" data-nav="cases">Cases</a>
         <a href="#/harness" data-nav="method">Method</a>
-        <a href="#/notes" data-nav="notes">Notes</a>
+        <a href="#/paper" data-nav="paper">Paper</a>
+        <span class="nav-group" role="group" aria-label="Records">
+          <span class="nav-group-name" aria-hidden="true">Records</span>
+          <a href="#/experiments" data-nav="experiments">Experiments</a>
+          <a href="#/simulator/sets" data-nav="data">Data</a>
+          <a href="#/runs" data-nav="runs">Runs</a>
+          <a href="#/notes" data-nav="notes">Notes</a>
+        </span>
       </nav>
       <button type="button" class="theme-btn" id="theme-btn">Theme: auto</button>
     </div>
@@ -66,6 +45,5 @@
     <div class="section-tabs page" id="section-tabs" hidden></div>
     <main class="page" id="view" tabindex="-1"></main>
   </div>
-  <script type="module" src="js/app.js?v=29183e3c9a"></script>
 </body>
 </html>
